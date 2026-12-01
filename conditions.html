@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShekelGo Terms of Use</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&family=Heebo:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+  /* Même présentation que confidentialite.html */
+  :root {
+    --bg: #F4F3EF; --surface: #FFFFFF; --fg: #1C2128; --muted: #5B6573; --line: #DAD7CF; --sign: #1A8A4D;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Barlow', 'Segoe UI', Roboto, sans-serif;
+    --hebrew: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    --arabic: 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1C2128; --surface: #262C35; --fg: #F3F1EC; --muted: #A3ADBA; --line: #353D49; --sign: #2BB673; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #1C2128; --surface: #262C35; --fg: #F3F1EC; --muted: #A3ADBA; --line: #353D49; --sign: #2BB673; color-scheme: dark }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-block: 32px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header { display: flex; flex-direction: column; gap: 6px; border-bottom: 3px solid var(--fg); padding-bottom: 18px; }
+  .brand { font-family: var(--display); font-size: 44px; line-height: 1; letter-spacing: .2px; }
+  .sub { color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 8px; }
+  nav button { font: 600 15px/1 var(--body); padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--fg); cursor: pointer; }
+  nav button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  nav button:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+  article { display: flex; flex-direction: column; gap: 4px; }
+  [hidden] { display: none !important; } /* sans ça, display:flex affiche les 4 langues à la fois */
+  article[lang="he"] { font-family: var(--hebrew); }
+  article[lang="ar"] { font-family: var(--arabic); }
+  h1 { font-family: var(--display); font-size: 30px; line-height: 1.15; margin: 18px 0 2px; text-wrap: balance; }
+  article[lang="he"] h1, article[lang="ar"] h1 { font-family: inherit; font-weight: 700; }
+  h2 { font-size: 18px; margin: 22px 0 2px; font-weight: 600; text-wrap: balance; }
+  p, li { max-width: 65ch; margin: 4px 0; }
+  ul { padding-inline-start: 22px; margin: 4px 0; }
+  .date { color: var(--muted); font-size: 14px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--sign);
+    border-radius: 12px; padding: 12px 16px; margin: 10px 0; }
+  a { color: var(--fg); text-underline-offset: 3px; }
+  .contact { font-weight: 600; user-select: all; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">ShekelGo</div>
+    <div class="sub">Conditions d'utilisation · Terms of Use · תקנון ותנאי שימוש · شروط الاستخدام</div>
+  </header>
+
+  <nav aria-label="Langue / Language">
+    <button type="button" id="btn-fr" data-lang="fr">Français</button>
+    <button type="button" id="btn-he" data-lang="he">עברית</button>
+    <button type="button" id="btn-en" data-lang="en">English</button>
+    <button type="button" id="btn-ar" data-lang="ar">العربية</button>
+  </nav>
+
+  <!-- ===================== FRANÇAIS ===================== -->
+  <article id="fr" lang="fr" dir="ltr">
+    <h1>Conditions d'utilisation</h1>
+    <p class="date">Dernière mise à jour : 1er décembre 2026</p>
+    <div class="box">En bref : ShekelGo te donne une <strong>estimation</strong> de ce que rapporte une offre ; c'est toi qui décides. Ne regarde jamais l'appli en roulant. L'abonnement (49 ₪/mois) et le pass 1 jour (5 ₪) se paient et s'annulent dans Google Play.</div>
+
+    <h2>1. Qui sommes-nous</h2>
+    <p>ShekelGo (anciennement RentaCourse) est une application Android éditée par Allan Altit, travailleur indépendant en Israël (עוסק פטור). Contact : <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>. En utilisant l'application, tu acceptes ces conditions et notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+    <h2>2. Le service</h2>
+    <p>ShekelGo lit une offre de livraison affichée sur ton écran (capture), calcule le trajet avec Google et affiche une estimation : ₪ par heure, ₪ par km et un verdict vert / orange / rouge. ShekelGo est indépendante : elle n'est ni liée, ni approuvée par aucune application de livraison. Tu restes seul responsable du respect des conditions de l'application de livraison que tu utilises.</p>
+
+    <h2>3. Une estimation, pas une garantie</h2>
+    <p>Le verdict dépend de la lecture de l'écran, du trafic donné par Google, de tes réglages et de moyennes. Il peut être faux (adresse mal lue, embouteillage imprévu, attente au restaurant, etc.). C'est une aide à la décision : <strong>la décision d'accepter ou non une offre t'appartient</strong>. ShekelGo ne garantit aucun revenu.</p>
+
+    <h2>4. Sécurité routière</h2>
+    <p>N'utilise pas ShekelGo d'une manière qui te détourne de la route. Ne touche pas ton téléphone en roulant : analyse les offres à l'arrêt et respecte le code de la route.</p>
+
+    <h2>5. Essai gratuit</h2>
+    <p>Chaque nouveau compte a un essai gratuit de 7 jours (14 jours si tu actives le partage anonyme des offres), puis 10 analyses offertes. L'essai est donné une seule fois par téléphone.</p>
+
+    <h2>6. Abonnement</h2>
+    <ul>
+      <li>Prix : <strong>49 ₪ par mois</strong>, payé dans Google Play. Il se renouvelle automatiquement chaque mois jusqu'à ce que tu l'annules.</li>
+      <li>Prix pionnier : si le prix augmente plus tard, tu gardes 49 ₪ tant que ton abonnement n'est pas interrompu. Toute autre modification de prix te sera annoncée par Google Play à l'avance, avec la possibilité d'annuler.</li>
+      <li>Annulation : à tout moment dans Google Play → Paiements et abonnements. L'abonnement reste actif jusqu'à la fin de la période déjà payée.</li>
+      <li>Si un paiement échoue, Google Play réessaie pendant quelques jours ; sans paiement, l'abonnement s'arrête.</li>
+    </ul>
+
+    <h2>7. Pass 1 jour</h2>
+    <p>Le pass 1 jour (5 ₪, payé dans Google Play) donne accès à tout jusqu'à minuit, heure d'Israël. Il s'active dès l'achat. Si ton abonnement ou ton essai est encore actif, il est gardé en réserve et s'active à la première offre analysée d'un jour sans abonnement ni essai. Un pass activé n'est pas remboursable.</p>
+
+    <h2>8. Limite d'usage quotidienne</h2>
+    <p>Pour éviter les abus, au-delà de 40 offres analysées dans la même journée, l'offre continue d'être lue mais le trajet n'est plus calculé avec Google : il est estimé à partir des km de l'offre (le verdict affiche « ≈ »).</p>
+
+    <h2>9. Parrainage</h2>
+    <ul>
+      <li>Si un livreur entre ton code et paie son premier mois, tu gagnes 1 mois offert : ton prochain paiement Google Play est repoussé d'un mois, ou, si tu n'es pas abonné, tu reçois 30 jours d'accès.</li>
+      <li>12 mois offerts par an au maximum.</li>
+      <li>Un code ne peut être entré qu'une fois par compte et par téléphone, jamais le sien, et pas après s'être déjà abonné.</li>
+      <li>Les mois offerts n'ont aucune valeur en argent. En cas de fraude (faux comptes, plusieurs comptes sur un même téléphone…), nous pouvons annuler les mois offerts.</li>
+    </ul>
+
+    <h2>10. Remboursements</h2>
+    <p>Les achats se font dans Google Play et suivent ses <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener">règles de remboursement</a>. Tu peux aussi nous écrire : nous étudierons chaque demande. Ces conditions ne limitent pas les droits que te donne la loi israélienne sur la protection du consommateur (חוק הגנת הצרכן).</p>
+
+    <h2>11. Utilisation correcte</h2>
+    <p>Il est interdit de contourner l'essai, les paiements ou la limite quotidienne, d'utiliser le serveur de ShekelGo en dehors de l'application, de le surcharger, ou de copier, décompiler ou revendre l'application. En cas d'abus, nous pouvons suspendre l'accès au serveur.</p>
+
+    <h2>12. Disponibilité</h2>
+    <p>ShekelGo dépend de services extérieurs (Google, Supabase, RevenueCat, Google Play) qui peuvent être indisponibles. Nous faisons de notre mieux pour que l'application fonctionne, sans pouvoir garantir qu'elle marche à tout moment ni sur tous les téléphones. Nous pouvons faire évoluer l'application et ses fonctions.</p>
+
+    <h2>13. Responsabilité</h2>
+    <p>Dans la mesure permise par la loi, ShekelGo n'est pas responsable des pertes de revenus, des amendes, des accidents ou des décisions prises à partir d'une estimation. Notre responsabilité totale est limitée au montant que tu as payé pour ShekelGo pendant les 12 derniers mois.</p>
+
+    <h2>14. Modifications et droit applicable</h2>
+    <p>Si ces conditions changent, la date en haut de la page sera mise à jour et l'application te le signalera en cas de changement important. Ces conditions sont régies par le droit israélien ; les tribunaux compétents d'Israël sont seuls compétents. En cas de différence entre les langues, la version en hébreu fait foi.</p>
+  </article>
+
+  <!-- ===================== עברית ===================== -->
+  <article id="he" lang="he" dir="rtl" hidden>
+    <h1>תקנון ותנאי שימוש</h1>
+    <p class="date">עדכון אחרון: 1 בדצמבר 2026</p>
+    <div class="box">בקצרה: ‏ShekelGo נותנת לך <strong>הערכה</strong> של כמה הצעה משתלמת; ההחלטה שלך. לעולם אל תסתכל באפליקציה תוך כדי נסיעה. המנוי (49 ₪ לחודש) והכרטיס היומי (5 ₪) משולמים ומבוטלים ב-Google Play.</div>
+
+    <h2>1. מי אנחנו</h2>
+    <p>‏ShekelGo (לשעבר RentaCourse) היא אפליקציית אנדרואיד של אלן אלטית, עוסק פטור בישראל. יצירת קשר: <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>. השימוש באפליקציה מהווה הסכמה לתנאים אלה ול<a href="confidentialite.html#he">מדיניות הפרטיות</a> שלנו.</p>
+
+    <h2>2. השירות</h2>
+    <p>‏ShekelGo קוראת הצעת משלוח שמוצגת על המסך שלך (צילום מסך), מחשבת את המסלול עם גוגל ומציגה הערכה: ₪ לשעה, ₪ לק"מ ותוצאה ירוקה / כתומה / אדומה. ‏ShekelGo עצמאית: היא לא קשורה לשום אפליקציית משלוחים ולא מאושרת על ידה. האחריות לעמוד בתנאי אפליקציית המשלוחים שבה אתה עובד היא שלך בלבד.</p>
+
+    <h2>3. הערכה, לא התחייבות</h2>
+    <p>התוצאה תלויה בקריאת המסך, בנתוני התנועה של גוגל, בהגדרות שלך ובממוצעים. היא עלולה לטעות (כתובת שנקראה לא נכון, פקק לא צפוי, המתנה במסעדה וכו'). זה כלי עזר: <strong>ההחלטה אם לקחת הצעה היא שלך</strong>. ‏ShekelGo לא מבטיחה שום הכנסה.</p>
+
+    <h2>4. בטיחות בדרכים</h2>
+    <p>אל תשתמש ב-ShekelGo בצורה שמסיחה את דעתך מהכביש. אל תיגע בטלפון בזמן נסיעה: בדוק הצעות כשאתה עומד, ושמור על חוקי התנועה.</p>
+
+    <h2>5. תקופת ניסיון</h2>
+    <p>לכל חשבון חדש יש תקופת ניסיון חינם של 7 ימים (14 ימים אם הפעלת שיתוף אנונימי של ההצעות), ואחריה 10 בדיקות מתנה. תקופת הניסיון ניתנת פעם אחת בלבד לכל טלפון.</p>
+
+    <h2>6. מנוי</h2>
+    <ul>
+      <li>מחיר: <strong>49 ₪ לחודש</strong>, בתשלום דרך Google Play. המנוי מתחדש אוטומטית כל חודש עד שתבטל אותו.</li>
+      <li>מחיר חלוצים: אם המחיר יעלה בעתיד, תשמור על 49 ₪ כל עוד המנוי שלך לא הופסק. כל שינוי מחיר אחר יודיע לך Google Play מראש, עם אפשרות לבטל.</li>
+      <li>ביטול: בכל עת ב-Google Play ← תשלומים ומינויים. המנוי נשאר פעיל עד סוף התקופה ששולמה.</li>
+      <li>אם תשלום נכשל, Google Play מנסה שוב במשך כמה ימים; ללא תשלום, המנוי מסתיים.</li>
+    </ul>
+
+    <h2>7. כרטיס יומי</h2>
+    <p>הכרטיס היומי (5 ₪, בתשלום דרך Google Play) נותן גישה מלאה עד חצות, שעון ישראל. הוא מופעל מיד לאחר הרכישה. אם המנוי או תקופת הניסיון שלך עדיין פעילים, הוא נשמר ומופעל בהצעה הראשונה שתיבדק ביום שאין בו מנוי או ניסיון. כרטיס שהופעל אינו ניתן להחזר.</p>
+
+    <h2>8. מגבלת שימוש יומית</h2>
+    <p>כדי למנוע ניצול לרעה, אחרי 40 הצעות שנבדקו באותו יום, ההצעה ממשיכה להיקרא אבל המסלול כבר לא מחושב עם גוגל: הוא מוערך לפי הק"מ של ההצעה (התוצאה מציגה "≈").</p>
+
+    <h2>9. הפניית חברים</h2>
+    <ul>
+      <li>אם שליח מזין את הקוד שלך ומשלם את החודש הראשון שלו, אתה מקבל חודש מתנה: התשלום הבא שלך ב-Google Play נדחה בחודש, או, אם אין לך מנוי, אתה מקבל 30 ימי גישה.</li>
+      <li>לכל היותר 12 חודשי מתנה בשנה.</li>
+      <li>אפשר להזין קוד רק פעם אחת לכל חשבון ולכל טלפון, אף פעם לא את הקוד שלך, ולא אחרי שכבר נרשמת למנוי.</li>
+      <li>לחודשי המתנה אין ערך כספי. במקרה של הונאה (חשבונות מזויפים, כמה חשבונות באותו טלפון…), אנחנו רשאים לבטל את חודשי המתנה.</li>
+    </ul>
+
+    <h2>10. החזרים</h2>
+    <p>הרכישות נעשות ב-Google Play וכפופות ל<a href="https://support.google.com/googleplay/answer/2479637?hl=iw" target="_blank" rel="noopener">מדיניות ההחזרים שלה</a>. אפשר גם לכתוב לנו: נבחן כל בקשה. תנאים אלה אינם מגבילים את הזכויות שלך לפי חוק הגנת הצרכן, התשמ"א-1981.</p>
+
+    <h2>11. שימוש הוגן</h2>
+    <p>אסור לעקוף את תקופת הניסיון, התשלומים או המגבלה היומית, להשתמש בשרת של ShekelGo מחוץ לאפליקציה, להעמיס עליו, או להעתיק, לפרק או למכור את האפליקציה. במקרה של ניצול לרעה, אנחנו רשאים להשעות את הגישה לשרת.</p>
+
+    <h2>12. זמינות</h2>
+    <p>‏ShekelGo תלויה בשירותים חיצוניים (Google, ‏Supabase, ‏RevenueCat, ‏Google Play) שעלולים לא להיות זמינים. אנחנו עושים כמיטב יכולתנו כדי שהאפליקציה תעבוד, אך לא יכולים להבטיח שתעבוד בכל רגע ובכל טלפון. אנחנו רשאים לשנות את האפליקציה ואת התכונות שלה.</p>
+
+    <h2>13. אחריות</h2>
+    <p>במידה המותרת על פי חוק, ShekelGo אינה אחראית לאובדן הכנסה, לקנסות, לתאונות או להחלטות שהתקבלו על סמך הערכה. האחריות הכוללת שלנו מוגבלת לסכום ששילמת עבור ShekelGo ב-12 החודשים האחרונים.</p>
+
+    <h2>14. שינויים ודין חל</h2>
+    <p>אם התנאים ישתנו, התאריך בראש העמוד יעודכן והאפליקציה תודיע לך על שינוי משמעותי. על תנאים אלה חל הדין הישראלי, וסמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בישראל. במקרה של סתירה בין השפות, הנוסח העברי הוא הקובע.</p>
+  </article>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <article id="en" lang="en" dir="ltr" hidden>
+    <h1>Terms of Use</h1>
+    <p class="date">Last updated: December 1, 2026</p>
+    <div class="box">In short: ShekelGo gives you an <strong>estimate</strong> of what an offer pays; you decide. Never look at the app while riding. The subscription (₪49/month) and the day pass (₪5) are paid and cancelled in Google Play.</div>
+
+    <h2>1. Who we are</h2>
+    <p>ShekelGo (formerly RentaCourse) is an Android app published by Allan Altit, a sole trader in Israel (עוסק פטור). Contact: <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>. By using the app, you accept these terms and our <a href="confidentialite.html#en">privacy policy</a>.</p>
+
+    <h2>2. The service</h2>
+    <p>ShekelGo reads a delivery offer shown on your screen (screenshot), calculates the route with Google and shows an estimate: ₪ per hour, ₪ per km and a green / orange / red verdict. ShekelGo is independent: it is not affiliated with or endorsed by any delivery app. You alone are responsible for following the terms of the delivery app you work with.</p>
+
+    <h2>3. An estimate, not a guarantee</h2>
+    <p>The verdict depends on reading the screen, on Google's traffic data, on your settings and on averages. It can be wrong (misread address, unexpected traffic jam, wait at the restaurant, etc.). It is a decision aid: <strong>whether to accept an offer is your decision</strong>. ShekelGo does not guarantee any income.</p>
+
+    <h2>4. Road safety</h2>
+    <p>Do not use ShekelGo in a way that distracts you from the road. Do not touch your phone while riding: check offers when stopped and follow traffic laws.</p>
+
+    <h2>5. Free trial</h2>
+    <p>Every new account gets a free 7-day trial (14 days if you turn on anonymous offer sharing), then 10 free analyses. The trial is given only once per phone.</p>
+
+    <h2>6. Subscription</h2>
+    <ul>
+      <li>Price: <strong>₪49 per month</strong>, paid in Google Play. It renews automatically every month until you cancel it.</li>
+      <li>Pioneer price: if the price goes up later, you keep ₪49 as long as your subscription is not interrupted. Any other price change will be announced in advance by Google Play, with the option to cancel.</li>
+      <li>Cancellation: anytime in Google Play → Payments &amp; subscriptions. The subscription stays active until the end of the period already paid.</li>
+      <li>If a payment fails, Google Play retries for a few days; without payment, the subscription ends.</li>
+    </ul>
+
+    <h2>7. Day pass</h2>
+    <p>The day pass (₪5, paid in Google Play) gives full access until midnight, Israel time. It activates right after purchase. If your subscription or trial is still active, it is kept in reserve and activates on the first offer analyzed on a day without a subscription or trial. An activated pass is not refundable.</p>
+
+    <h2>8. Daily usage limit</h2>
+    <p>To prevent abuse, beyond 40 offers analyzed on the same day, offers are still read but the route is no longer calculated with Google: it is estimated from the offer's km (the verdict shows "≈").</p>
+
+    <h2>9. Referrals</h2>
+    <ul>
+      <li>If a courier enters your code and pays their first month, you get 1 free month: your next Google Play payment is pushed back by a month or, if you are not subscribed, you get 30 days of access.</li>
+      <li>12 free months per year at most.</li>
+      <li>A code can be entered only once per account and per phone, never your own, and not after you have already subscribed.</li>
+      <li>Free months have no cash value. In case of fraud (fake accounts, several accounts on one phone…), we may cancel free months.</li>
+    </ul>
+
+    <h2>10. Refunds</h2>
+    <p>Purchases are made in Google Play and follow its <a href="https://support.google.com/googleplay/answer/2479637?hl=en" target="_blank" rel="noopener">refund policy</a>. You can also write to us: we will look at every request. These terms do not limit your rights under Israel's Consumer Protection Law.</p>
+
+    <h2>11. Fair use</h2>
+    <p>You may not bypass the trial, payments or daily limit, use the ShekelGo server outside the app, overload it, or copy, decompile or resell the app. In case of abuse, we may suspend access to the server.</p>
+
+    <h2>12. Availability</h2>
+    <p>ShekelGo relies on outside services (Google, Supabase, RevenueCat, Google Play) that may be unavailable. We do our best to keep the app working but cannot guarantee it works at all times or on every phone. We may change the app and its features.</p>
+
+    <h2>13. Liability</h2>
+    <p>To the extent permitted by law, ShekelGo is not liable for lost income, fines, accidents or decisions made based on an estimate. Our total liability is limited to the amount you paid for ShekelGo in the last 12 months.</p>
+
+    <h2>14. Changes and governing law</h2>
+    <p>If these terms change, the date at the top will be updated, and the app will let you know about any significant change. These terms are governed by Israeli law, and the competent courts of Israel have exclusive jurisdiction. If the languages differ, the Hebrew version prevails.</p>
+  </article>
+
+  <!-- ===================== العربية ===================== -->
+  <article id="ar" lang="ar" dir="rtl" hidden>
+    <h1>شروط الاستخدام</h1>
+    <p class="date">آخر تحديث: 1 ديسمبر 2026</p>
+    <div class="box">باختصار: يعطيك ShekelGo <strong>تقديراً</strong> لما يربحه العرض؛ والقرار لك. لا تنظر إلى التطبيق أبداً أثناء القيادة. الاشتراك (49 ₪ شهرياً) وتذكرة اليوم (5 ₪) يُدفعان ويُلغيان عبر Google Play.</div>
+
+    <h2>1. من نحن</h2>
+    <p>‏ShekelGo (سابقاً RentaCourse) تطبيق أندرويد من إصدار ألان ألتيت، عامل مستقل في إسرائيل (עוסק פטור). للتواصل: <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>. باستخدامك التطبيق، فإنك توافق على هذه الشروط وعلى <a href="confidentialite.html#ar">سياسة الخصوصية</a>.</p>
+
+    <h2>2. الخدمة</h2>
+    <p>يقرأ ShekelGo عرض التوصيل الظاهر على شاشتك (صورة الشاشة)، ويحسب الطريق عبر جوجل، ويعرض تقديراً: ₪ للساعة، ₪ للكيلومتر ونتيجة خضراء / برتقالية / حمراء. ‏ShekelGo مستقل: لا علاقة له بأي تطبيق توصيل ولا يحظى بموافقته. أنت وحدك مسؤول عن الالتزام بشروط تطبيق التوصيل الذي تعمل معه.</p>
+
+    <h2>3. تقدير وليس ضماناً</h2>
+    <p>تعتمد النتيجة على قراءة الشاشة وبيانات حركة المرور من جوجل وإعداداتك والمتوسطات. قد تكون خاطئة (عنوان قُرئ بشكل خاطئ، ازدحام غير متوقع، انتظار في المطعم، إلخ). إنها أداة مساعدة: <strong>قرار قبول العرض أو رفضه يعود لك</strong>. لا يضمن ShekelGo أي دخل.</p>
+
+    <h2>4. السلامة على الطريق</h2>
+    <p>لا تستخدم ShekelGo بطريقة تشتت انتباهك عن الطريق. لا تلمس هاتفك أثناء القيادة: افحص العروض وأنت متوقف والتزم بقوانين السير.</p>
+
+    <h2>5. الفترة التجريبية</h2>
+    <p>يحصل كل حساب جديد على فترة تجريبية مجانية مدتها 7 أيام (14 يوماً إذا فعّلت المشاركة بدون هوية للعروض)، ثم 10 تحليلات مجانية. تُمنح الفترة التجريبية مرة واحدة فقط لكل هاتف.</p>
+
+    <h2>6. الاشتراك</h2>
+    <ul>
+      <li>السعر: <strong>49 ₪ شهرياً</strong>، يُدفع عبر Google Play. يتجدد تلقائياً كل شهر حتى تلغيه.</li>
+      <li>سعر الروّاد: إذا ارتفع السعر لاحقاً، تحتفظ بسعر 49 ₪ طالما لم ينقطع اشتراكك. أي تغيير آخر في السعر سيعلنه Google Play مسبقاً، مع إمكانية الإلغاء.</li>
+      <li>الإلغاء: في أي وقت من Google Play ← الدفعات والاشتراكات. يبقى الاشتراك فعّالاً حتى نهاية الفترة المدفوعة.</li>
+      <li>إذا فشل الدفع، يعيد Google Play المحاولة لبضعة أيام؛ وبدون دفع ينتهي الاشتراك.</li>
+    </ul>
+
+    <h2>7. تذكرة اليوم</h2>
+    <p>تذكرة اليوم (5 ₪، تُدفع عبر Google Play) تمنح وصولاً كاملاً حتى منتصف الليل بتوقيت إسرائيل. تُفعَّل فور الشراء. إذا كان اشتراكك أو فترتك التجريبية لا يزالان فعّالين، تُحفظ احتياطياً وتُفعَّل عند أول عرض يُحلَّل في يوم بلا اشتراك أو فترة تجريبية. التذكرة المفعّلة غير قابلة للاسترداد.</p>
+
+    <h2>8. حدّ الاستخدام اليومي</h2>
+    <p>لمنع إساءة الاستخدام، بعد 40 عرضاً محللاً في اليوم نفسه، يستمر قراءة العرض لكن الطريق لم يعد يُحسب عبر جوجل: يُقدَّر حسب كيلومترات العرض (تظهر النتيجة مع «≈»).</p>
+
+    <h2>9. الإحالة</h2>
+    <ul>
+      <li>إذا أدخل عامل توصيل رمزك ودفع شهره الأول، تحصل على شهر مجاني: يُؤجَّل دفعك التالي في Google Play شهراً، أو إذا لم تكن مشتركاً، تحصل على 30 يوماً من الوصول.</li>
+      <li>12 شهراً مجانياً في السنة كحد أقصى.</li>
+      <li>يمكن إدخال رمز مرة واحدة فقط لكل حساب ولكل هاتف، ولا يمكن إدخال رمزك أنت، ولا بعد أن تكون قد اشتركت.</li>
+      <li>الأشهر المجانية ليس لها قيمة نقدية. في حالة الاحتيال (حسابات وهمية، عدة حسابات على هاتف واحد…)، يحق لنا إلغاء الأشهر المجانية.</li>
+    </ul>
+
+    <h2>10. الاسترداد</h2>
+    <p>تتم المشتريات عبر Google Play وتخضع <a href="https://support.google.com/googleplay/answer/2479637?hl=ar" target="_blank" rel="noopener">لسياسة الاسترداد الخاصة به</a>. يمكنك أيضاً مراسلتنا: سندرس كل طلب. لا تحدّ هذه الشروط من حقوقك بموجب قانون حماية المستهلك الإسرائيلي.</p>
+
+    <h2>11. الاستخدام السليم</h2>
+    <p>يُمنع التحايل على الفترة التجريبية أو الدفع أو الحدّ اليومي، أو استخدام خادم ShekelGo خارج التطبيق، أو إثقاله، أو نسخ التطبيق أو تفكيكه أو بيعه. في حالة إساءة الاستخدام، يحق لنا تعليق الوصول إلى الخادم.</p>
+
+    <h2>12. التوفر</h2>
+    <p>يعتمد ShekelGo على خدمات خارجية (Google، Supabase، RevenueCat، Google Play) قد لا تكون متاحة. نبذل قصارى جهدنا ليعمل التطبيق، لكن لا يمكننا ضمان عمله في كل وقت وعلى كل هاتف. يحق لنا تطوير التطبيق وتغيير ميزاته.</p>
+
+    <h2>13. المسؤولية</h2>
+    <p>في الحدود التي يسمح بها القانون، لا يتحمل ShekelGo مسؤولية خسارة الدخل أو الغرامات أو الحوادث أو القرارات المتخذة بناءً على تقدير. تقتصر مسؤوليتنا الإجمالية على المبلغ الذي دفعته مقابل ShekelGo خلال الأشهر الـ12 الأخيرة.</p>
+
+    <h2>14. التعديلات والقانون الساري</h2>
+    <p>إذا تغيّرت هذه الشروط، سيُحدَّث التاريخ أعلى الصفحة وسيُعلمك التطبيق بأي تغيير مهم. تخضع هذه الشروط للقانون الإسرائيلي، وتختص المحاكم المختصة في إسرائيل حصرياً بالنظر في أي نزاع. في حال وجود اختلاف بين اللغات، يُعتمد النص العبري.</p>
+  </article>
+
+  <footer>ShekelGo · 2026</footer>
+</div>
+
+<script>
+  (function () {
+    var langs = ['fr', 'he', 'en', 'ar'];
+    function show(lang) {
+      if (langs.indexOf(lang) < 0) lang = 'fr';
+      langs.forEach(function (l) {
+        document.getElementById(l).hidden = l !== lang;
+        document.getElementById('btn-' + l).setAttribute('aria-pressed', String(l === lang));
+      });
+    }
+    document.querySelectorAll('nav button').forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
+    });
+    show((location.hash || '').replace('#', '') || 'fr');
+  })();
+</script>
+</body>
+</html>

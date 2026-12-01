@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RentaCourse Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShekelGo Privacy Policy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&family=Heebo:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
 <style>
-  /* Version de base (Google Play v1) : même style que docs/confidentialite.html. Rien ne quitte le téléphone. */
+  /* Document légal sobre, aux couleurs de l'app : asphalte + peinture de marquage. */
   :root {
     --bg: #F4F3EF; --surface: #FFFFFF; --fg: #1C2128; --muted: #5B6573; --line: #DAD7CF; --sign: #1A8A4D;
     --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -30,6 +30,7 @@
   nav button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   nav button:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
   article { display: flex; flex-direction: column; gap: 4px; }
+  [hidden] { display: none !important; } /* sans ça, display:flex affiche les 4 langues à la fois */
   article[lang="he"] { font-family: var(--hebrew); }
   article[lang="ar"] { font-family: var(--arabic); }
   h1 { font-family: var(--display); font-size: 30px; line-height: 1.15; margin: 18px 0 2px; text-wrap: balance; }
@@ -49,7 +50,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand">RentaCourse</div>
+    <div class="brand">ShekelGo</div>
     <div class="sub">Politique de confidentialité · Privacy Policy · מדיניות פרטיות · سياسة الخصوصية</div>
   </header>
 
@@ -63,156 +64,232 @@
   <!-- ===================== FRANÇAIS ===================== -->
   <article id="fr" lang="fr" dir="ltr">
     <h1>Politique de confidentialité</h1>
-    <p class="date">Dernière mise à jour : 4 novembre 2026</p>
-    <div class="box">En bref : RentaCourse n'a pas de comptes, pas de publicité et pas de traceurs. L'application n'utilise pas ta position. Tout est calculé sur ton téléphone, et tes données y restent : RentaCourse n'a pas de serveur et ne reçoit rien.</div>
+    <p class="date">Dernière mise à jour : 1er décembre 2026</p>
+    <div class="box">En bref : ShekelGo n'a pas de compte à créer, pas de publicité et pas de traceurs. Tes données restent sur ton téléphone. Seuls deux éléments partent vers Google, et uniquement quand tu analyses une offre : la capture d'écran (pour lire le texte) et ta position (pour calculer le trajet). Les paiements passent par Google Play : nous ne voyons jamais ta carte. Si tu l'acceptes dans les Réglages, des chiffres anonymes sur les offres analysées sont aussi partagés (voir « Partage anonyme »).</div>
 
     <h2>Qui sommes-nous</h2>
-    <p>RentaCourse est une application Android qui aide les livreurs indépendants à estimer la rentabilité d'une offre de livraison (₪ par heure, ₪ par km). Contact : <span class="contact">algorim259@gmail.com</span>.</p>
+    <p>ShekelGo (anciennement RentaCourse) est une application Android, éditée par Allan Altit (Israël), qui aide les livreurs indépendants à estimer la rentabilité d'une offre de livraison (₪ par heure, ₪ par km). Elle n'est liée à aucune application de livraison. Contact : <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>.</p>
 
     <h2>Ce que l'application utilise</h2>
     <ul>
-      <li><strong>Capture d'écran</strong> : uniquement quand tu touches la bulle ⚡ ou que tu choisis une capture à scanner. Elle sert à lire le prix, la distance, le nombre d'arrêts et le nom du restaurant affichés dans l'offre. Le texte est lu directement sur ton téléphone.</li>
+      <li><strong>Capture d'écran</strong> : uniquement quand tu touches la bulle ⚡ ou que tu choisis une capture à scanner. Elle sert à lire le prix, la distance, le nombre d'arrêts, le nom du restaurant et l'adresse du client affichés dans l'offre.</li>
+      <li><strong>Position</strong> : utilisée tant que la bulle est active, y compris quand l'app est en arrière-plan, pour calculer le temps de trajet toi → restaurant → client.</li>
       <li><strong>Historique</strong> : prix, temps, ₪/h, verdict et ton choix « prise / passée » pour chaque offre analysée.</li>
-      <li><strong>Réglages</strong> : véhicule, vitesses, seuils du verdict, objectif du jour, langue.</li>
+      <li><strong>Conduite apprise</strong> : après « ✓ Prise », l'app utilise ta position pour mesurer les durées de la course (arrivée et départ du restaurant et du client) et apprendre ta conduite. Si tu fermes la bulle pendant cette course, ce suivi continue jusqu'à la dernière livraison (2 heures au plus), avec une notification « Course en cours » qui permet de l'arrêter à tout moment ; l'écran n'est plus lu. Seules ces durées et des moyennes (vitesse par tranche horaire, attente par restaurant) sont gardées, sur ton téléphone. Ton trajet n'est jamais enregistré.</li>
+      <li><strong>Réglages</strong>, et ta clé Google si tu en saisis une.</li>
     </ul>
 
     <h2>Ce qui reste sur ton téléphone</h2>
-    <p>Tout. L'historique et les réglages sont stockés uniquement sur ton téléphone. Les captures d'écran sont gardées 7 jours au maximum (100 au plus), puis effacées automatiquement.</p>
+    <p>L'historique et les réglages sont stockés uniquement sur ton téléphone. Ta clé Google est chiffrée. Les captures d'écran sont gardées 7 jours au maximum (100 au plus), puis effacées automatiquement. Ta position n'est jamais enregistrée.</p>
 
-    <h2>Ce qui est envoyé</h2>
-    <p>Rien de ce que tu analyses. La lecture du texte utilise ML Kit de Google, qui fonctionne sur le téléphone : la capture n'est pas envoyée. ML Kit peut transmettre à Google des informations techniques anonymes (modèle du téléphone, version, performances, identifiant technique de l'appareil) pour ses diagnostics et statistiques d'utilisation, sans les partager avec d'autres, selon les <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">conditions de ML Kit</a>.</p>
+    <h2>Ce qui est envoyé à Google</h2>
+    <ul>
+      <li><strong>Google Cloud Vision</strong> : la capture d'écran est envoyée pour en lire le texte (hébreu, arabe, anglais, français).</li>
+      <li><strong>Google Maps Platform (Routes API)</strong> : ta position et les adresses lues dans l'offre, pour calculer le trajet avec le trafic réel.</li>
+    </ul>
+    <p>Ces envois ont lieu uniquement au moment d'une analyse. Si tu as saisi ta propre clé Google, ils partent directement chez Google. Sinon, ils passent par le serveur de ShekelGo (Supabase, en Europe), qui les transmet aussitôt à Google avec la clé de ShekelGo : <strong>le serveur ne garde ni la capture, ni ta position, ni les adresses</strong>. Google traite ces données selon sa <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+
+    <h2>Ton compte anonyme</h2>
+    <p>Pour éviter les abus, le serveur te donne un compte anonyme (sans e-mail, sans nom ni numéro de téléphone). Il garde seulement : le nombre de tes analyses (au total et dans la journée), ta période d'essai, la date de fin de ton abonnement, tes pass jour, ton code de parrainage et, si tu en as utilisé un, le lien entre ton compte et celui de ton parrain. Sur Android, ce compte est relié à un code anonyme de ton téléphone (le numéro d'appareil Android, brouillé de façon irréversible : le vrai numéro ne quitte jamais ton téléphone). Il sert uniquement à ne pas redonner l'essai gratuit ou un parrainage quand on efface les données de l'appli ou qu'on la réinstalle.</p>
+
+    <h2>Paiements, abonnement et pass jour</h2>
+    <p>L'abonnement et les pass jour se paient dans Google Play : ShekelGo ne voit jamais ta carte ni tes coordonnées bancaires. Pour savoir si ton abonnement est actif et créditer tes pass, nous utilisons RevenueCat (États-Unis), un service spécialisé dans les abonnements. RevenueCat reçoit de Google Play les informations de l'achat (produit, dates, renouvellement, pays, identifiant de l'achat) et l'identifiant anonyme de ton compte ShekelGo. Notre serveur garde seulement la date de fin de ton abonnement, le nombre de tes pass jour et les identifiants des achats de pass déjà comptés (pour ne jamais les compter deux fois). Aucun nom, e-mail, adresse ni position n'est envoyé à RevenueCat. Voir la <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">politique de confidentialité de RevenueCat</a>. Tu peux annuler à tout moment dans Google Play → Paiements et abonnements.</p>
+
+    <h2>Parrainage</h2>
+    <p>Chaque compte a un code de parrainage. Si tu entres le code d'un autre livreur, le serveur note que ton compte anonyme a été parrainé par le sien, pour lui offrir un mois quand tu paies ton premier mois. Ni ton parrain ni toi ne voyez qui est l'autre : il voit seulement combien d'amis se sont inscrits et combien de mois il a gagnés. Partager ton code (par WhatsApp, par exemple) se fait avec l'application de ton choix ; ShekelGo n'a pas accès à tes contacts.</p>
+
+    <h2>Partage anonyme (facultatif)</h2>
+    <p>Désactivé par défaut. Si tu l'actives (Réglages → Confidentialité → « Partager mes offres »), chaque offre analysée ensuite est envoyée, sans ton nom ni aucun identifiant de toi ou de ton téléphone, à une base de données hébergée par Supabase, pour améliorer les verdicts. Sont envoyés : prix, distance, arrêts, temps estimé, ₪/h, ₪/km, verdict, ton choix « prise / passée », l'heure (arrondie au quart d'heure) et le jour, ta formule et ton véhicule, le nom et la ville du restaurant, l'attente mesurée et les coefficients appris, la version de l'app et le modèle du téléphone, l'appli de livraison de l'offre et, quand tu prends plusieurs commandes en même temps, un code tiré au hasard qui relie ces commandes entre elles (avec leur nombre et leur ordre).</p>
+    <p>Ne sont <strong>jamais</strong> envoyés : les captures d'écran, les adresses des clients, ta position ou ton trajet, ta clé Google. Tu peux arrêter à tout moment avec le même interrupteur. Comme rien ne permet de te reconnaître, les offres déjà envoyées ne peuvent pas être retrouvées pour être effacées.</p>
 
     <h2>Ce que nous ne faisons pas</h2>
-    <p>Pas de vente de données, pas de publicité, pas de traceurs, pas de profilage, pas de position.</p>
+    <p>Pas de vente de données, pas de publicité, pas de traceurs, pas de profilage. Aucune statistique n'est envoyée sans ton accord (voir « Partage anonyme »).</p>
 
     <h2>Adresses des clients</h2>
-    <p>Les captures peuvent contenir l'adresse d'un client. Elles ne quittent jamais ton téléphone et sont effacées après 7 jours au maximum.</p>
+    <p>Les captures peuvent contenir l'adresse d'un client. Elles ne servent qu'à calculer le trajet, ne quittent ton téléphone que vers Google comme décrit plus haut, et sont effacées après 7 jours au maximum.</p>
 
     <h2>Tes droits et la suppression</h2>
-    <p>Tu peux tout effacer à tout moment : Réglages → Confidentialité → « Effacer toutes mes données ». Tu peux aussi retirer les autorisations (affichage par-dessus les autres apps, notifications) dans les réglages d'Android, ou désinstaller l'application. Pour toute question sur tes données, y compris au titre de la loi israélienne sur la protection de la vie privée, écris à l'adresse de contact ci-dessus.</p>
+    <p>Tu peux tout effacer de ton téléphone à tout moment : Réglages → Confidentialité → « Effacer toutes mes données ». Tu peux aussi retirer les autorisations (affichage par-dessus les autres apps, position, notifications) dans les réglages d'Android, ou désinstaller l'application. Pour faire supprimer ton compte anonyme du serveur, ou pour toute question sur tes données, y compris au titre de la loi israélienne sur la protection de la vie privée, écris à l'adresse de contact ci-dessus en indiquant ton code de parrainage (Réglages → Abonnement).</p>
 
     <h2>Âge minimum</h2>
-    <p>RentaCourse s'adresse aux livreurs adultes et n'est pas destinée aux moins de 18 ans.</p>
+    <p>ShekelGo s'adresse aux livreurs adultes et n'est pas destinée aux moins de 18 ans.</p>
 
     <h2>Modifications</h2>
-    <p>Une future version pourra proposer des options en plus (par exemple le trafic réel). Elles seront facultatives, et cette politique sera mise à jour avant. La date en haut de la page indique la dernière modification.</p>
+    <p>Si cette politique change, la date en haut de la page sera mise à jour et l'application te le signalera en cas de changement important. Voir aussi nos <a href="conditions.html">conditions d'utilisation</a>.</p>
   </article>
 
   <!-- ===================== עברית ===================== -->
   <article id="he" lang="he" dir="rtl" hidden>
     <h1>מדיניות פרטיות</h1>
-    <p class="date">עדכון אחרון: 4 בנובמבר 2026</p>
-    <div class="box">בקצרה: ל-RentaCourse אין חשבונות, אין פרסומות ואין מעקב. האפליקציה לא משתמשת במיקום שלך. הכול מחושב בטלפון שלך והנתונים נשארים בו: ל-RentaCourse אין שרת והיא לא מקבלת שום דבר.</div>
+    <p class="date">עדכון אחרון: 1 בדצמבר 2026</p>
+    <div class="box">בקצרה: ב-ShekelGo אין צורך ליצור חשבון, אין פרסומות ואין מעקב. הנתונים שלך נשארים בטלפון. רק שני דברים נשלחים לגוגל, ורק כשאתה בודק הצעה: צילום המסך (לקריאת הטקסט) והמיקום שלך (לחישוב המסלול). התשלומים עוברים דרך Google Play: אנחנו אף פעם לא רואים את הכרטיס שלך. אם תסכים בהגדרות, יישלחו גם נתונים אנונימיים על ההצעות שנבדקו (ראה "שיתוף אנונימי").</div>
 
     <h2>מי אנחנו</h2>
-    <p>RentaCourse היא אפליקציית אנדרואיד שעוזרת לשליחים עצמאיים להעריך את הרווחיות של הצעת משלוח (₪ לשעה, ₪ לק"מ). יצירת קשר: <span class="contact">algorim259@gmail.com</span>.</p>
+    <p>‏ShekelGo (לשעבר RentaCourse) היא אפליקציית אנדרואיד של אלן אלטית (ישראל), שעוזרת לשליחים עצמאיים להעריך את הרווחיות של הצעת משלוח (₪ לשעה, ₪ לק"מ). היא לא קשורה לשום אפליקציית משלוחים. יצירת קשר: <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>.</p>
 
     <h2>במה האפליקציה משתמשת</h2>
     <ul>
-      <li><strong>צילום מסך</strong>: רק כשאתה לוחץ על בועת ⚡ או בוחר צילום לסריקה. הוא משמש לקריאת המחיר, המרחק, מספר העצירות ושם המסעדה שמופיעים בהצעה. הטקסט נקרא ישירות בטלפון שלך.</li>
+      <li><strong>צילום מסך</strong>: רק כשאתה לוחץ על בועת ⚡ או בוחר צילום לסריקה. הוא משמש לקריאת המחיר, המרחק, מספר העצירות, שם המסעדה וכתובת הלקוח שמופיעים בהצעה.</li>
+      <li><strong>מיקום</strong>: בשימוש כל עוד הבועה פעילה, גם כשהאפליקציה ברקע, כדי לחשב את זמן הנסיעה אתה → מסעדה → לקוח.</li>
       <li><strong>היסטוריה</strong>: מחיר, זמן, ₪ לשעה, החלטה והבחירה שלך "לקחתי / דילגתי" לכל הצעה שנבדקה.</li>
-      <li><strong>הגדרות</strong>: כלי רכב, מהירויות, ספי ההחלטה, יעד יומי, שפה.</li>
+      <li><strong>נהיגה נלמדת</strong>: אחרי "✓ לקחתי", האפליקציה משתמשת במיקום שלך כדי למדוד את זמני המשלוח (הגעה ויציאה מהמסעדה ומהלקוח) וללמוד את הנהיגה שלך. אם תסגור את הבועה במהלך המשלוח, המדידה ממשיכה עד המסירה האחרונה (שעתיים לכל היותר), עם התראה "משלוח בדרך" שמאפשרת לעצור אותה בכל רגע; המסך כבר לא נקרא. נשמרים רק הזמנים והממוצעים (מהירות לפי שעה, המתנה לפי מסעדה), בטלפון שלך. המסלול שלך אף פעם לא נשמר.</li>
+      <li><strong>הגדרות</strong>, ומפתח גוגל אם הזנת אחד.</li>
     </ul>
 
     <h2>מה נשאר בטלפון שלך</h2>
-    <p>הכול. ההיסטוריה וההגדרות נשמרות רק בטלפון שלך. צילומי המסך נשמרים עד 7 ימים (עד 100), ואז נמחקים אוטומטית.</p>
+    <p>ההיסטוריה וההגדרות נשמרות רק בטלפון שלך. מפתח גוגל מוצפן. צילומי המסך נשמרים עד 7 ימים (עד 100), ואז נמחקים אוטומטית. המיקום שלך אף פעם לא נשמר.</p>
 
-    <h2>מה נשלח</h2>
-    <p>שום דבר ממה שאתה בודק. קריאת הטקסט משתמשת ב-ML Kit של גוגל, שפועל בטלפון: צילום המסך לא נשלח. ML Kit עשוי לשלוח לגוגל מידע טכני אנונימי (דגם הטלפון, גרסה, ביצועים, מזהה טכני של המכשיר) לצורך אבחון וסטטיסטיקות שימוש, בלי לשתף אותו עם אחרים, לפי <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">התנאים של ML Kit</a>.</p>
+    <h2>מה נשלח לגוגל</h2>
+    <ul>
+      <li><strong>Google Cloud Vision</strong>: צילום המסך נשלח לקריאת הטקסט (עברית, ערבית, אנגלית, צרפתית).</li>
+      <li><strong>Google Maps Platform (Routes API)</strong>: המיקום שלך והכתובות מההצעה, לחישוב המסלול עם תנועה בזמן אמת.</li>
+    </ul>
+    <p>השליחה נעשית רק בזמן בדיקה של הצעה. אם הזנת מפתח גוגל משלך, המידע נשלח ישירות לגוגל. אחרת הוא עובר דרך השרת של ShekelGo (Supabase, באירופה), שמעביר אותו מיד לגוגל עם המפתח של ShekelGo: <strong>השרת לא שומר את צילום המסך, את המיקום שלך או את הכתובות</strong>. גוגל מעבדת את המידע לפי <a href="https://policies.google.com/privacy?hl=iw" target="_blank" rel="noopener">מדיניות הפרטיות שלה</a>.</p>
+
+    <h2>החשבון האנונימי שלך</h2>
+    <p>כדי למנוע ניצול לרעה, השרת נותן לך חשבון אנונימי (בלי אימייל, שם או מספר טלפון). הוא שומר רק: מספר הבדיקות שלך (בסך הכול וביום), תקופת הניסיון, תאריך סיום המנוי, כרטיסי היום שלך, קוד ההפניה שלך, ואם השתמשת בקוד של מישהו, את הקישור בין החשבון שלך לחשבון של מי שהפנה אותך. באנדרואיד, החשבון מקושר לקוד אנונימי של הטלפון (מזהה המכשיר של אנדרואיד, מוצפן באופן בלתי הפיך: המזהה האמיתי לא יוצא מהטלפון). הוא משמש רק כדי לא לתת שוב את תקופת הניסיון או הטבת הפניה כשמוחקים את נתוני האפליקציה או מתקינים אותה מחדש.</p>
+
+    <h2>תשלומים, מנוי וכרטיס יומי</h2>
+    <p>המנוי וכרטיסי היום משולמים דרך Google Play: ‏ShekelGo לא רואה אף פעם את הכרטיס או את פרטי הבנק שלך. כדי לדעת אם המנוי שלך פעיל ולזכות את כרטיסי היום, אנחנו משתמשים ב-RevenueCat (ארה"ב), שירות שמתמחה במנויים. RevenueCat מקבל מ-Google Play את פרטי הרכישה (מוצר, תאריכים, חידוש, מדינה, מזהה הרכישה) ואת המזהה האנונימי של חשבון ShekelGo שלך. השרת שלנו שומר רק את תאריך סיום המנוי, את מספר כרטיסי היום ואת מזהי רכישות הכרטיסים שכבר נספרו (כדי לא לספור אותן פעמיים). לא נשלחים ל-RevenueCat שם, אימייל, כתובת או מיקום. ראה את <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של RevenueCat</a>. אפשר לבטל בכל עת ב-Google Play ← תשלומים ומינויים.</p>
+
+    <h2>הפניית חברים</h2>
+    <p>לכל חשבון יש קוד הפניה. אם תזין את הקוד של שליח אחר, השרת ירשום שהחשבון האנונימי שלך הופנה על ידי החשבון שלו, כדי לתת לו חודש מתנה כשתשלם את החודש הראשון שלך. אף אחד מכם לא רואה מי השני: הוא רואה רק כמה חברים נרשמו וכמה חודשים הרוויח. שיתוף הקוד (למשל בוואטסאפ) נעשה עם האפליקציה שתבחר; ל-ShekelGo אין גישה לאנשי הקשר שלך.</p>
+
+    <h2>שיתוף אנונימי (לא חובה)</h2>
+    <p>כבוי כברירת מחדל. אם תפעיל אותו (הגדרות ← פרטיות ← "שיתוף ההצעות שלי"), כל הצעה שתיבדק מאז תישלח, בלי השם שלך ובלי שום מזהה שלך או של הטלפון, למסד נתונים שמאוחסן ב-Supabase, כדי לשפר את התוצאות. נשלחים: מחיר, מרחק, עצירות, זמן משוער, ₪/שעה, ₪/ק"מ, תוצאה, הבחירה "לקחתי / דילגתי", השעה (מעוגלת לרבע שעה) והיום, המסלול וכלי הרכב, שם המסעדה והעיר, זמן ההמתנה שנמדד והמקדמים שנלמדו, גרסת האפליקציה ודגם הטלפון, אפליקציית המשלוחים של ההצעה, וכשאתה לוקח כמה הזמנות יחד, קוד אקראי שמקשר ביניהן (עם המספר והסדר שלהן).</p>
+    <p><strong>אף פעם</strong> לא נשלחים: צילומי מסך, כתובות לקוחות, המיקום או המסלול שלך, מפתח גוגל. אפשר להפסיק בכל רגע באותו מתג. מכיוון ששום דבר לא מזהה אותך, אי אפשר למצוא ולמחוק הצעות שכבר נשלחו.</p>
 
     <h2>מה אנחנו לא עושים</h2>
-    <p>אין מכירת נתונים, אין פרסומות, אין מעקב, אין פרופיילינג, אין מיקום.</p>
+    <p>אין מכירת נתונים, אין פרסומות, אין מעקב, אין פרופיילינג. שום סטטיסטיקה לא נשלחת בלי הסכמתך (ראה "שיתוף אנונימי").</p>
 
     <h2>כתובות לקוחות</h2>
-    <p>צילומי המסך עשויים לכלול כתובת של לקוח. הם אף פעם לא יוצאים מהטלפון שלך ונמחקים אחרי 7 ימים לכל היותר.</p>
+    <p>צילומי המסך עשויים לכלול כתובת של לקוח. הם משמשים רק לחישוב המסלול, יוצאים מהטלפון רק לגוגל כמתואר למעלה, ונמחקים אחרי 7 ימים לכל היותר.</p>
 
     <h2>הזכויות שלך ומחיקה</h2>
-    <p>אפשר למחוק הכול בכל עת: הגדרות ← פרטיות ← "מחק את כל הנתונים שלי". אפשר גם לבטל הרשאות (הצגה מעל אפליקציות אחרות, התראות) בהגדרות אנדרואיד, או להסיר את האפליקציה. לכל שאלה על הנתונים שלך, כולל לפי חוק הגנת הפרטיות, כתוב לכתובת יצירת הקשר שלמעלה.</p>
+    <p>אפשר למחוק הכול מהטלפון בכל עת: הגדרות ← פרטיות ← "מחק את כל הנתונים שלי". אפשר גם לבטל הרשאות (הצגה מעל אפליקציות אחרות, מיקום, התראות) בהגדרות אנדרואיד, או להסיר את האפליקציה. כדי למחוק את החשבון האנונימי מהשרת, או לכל שאלה על הנתונים שלך, כולל לפי חוק הגנת הפרטיות, כתוב לכתובת יצירת הקשר שלמעלה וציין את קוד ההפניה שלך (הגדרות ← מנוי).</p>
 
     <h2>גיל מינימלי</h2>
-    <p>RentaCourse מיועדת לשליחים בגירים ואינה מיועדת למי שמתחת לגיל 18.</p>
+    <p>‏ShekelGo מיועדת לשליחים בגירים ואינה מיועדת למי שמתחת לגיל 18.</p>
 
     <h2>שינויים</h2>
-    <p>גרסה עתידית עשויה להציע אפשרויות נוספות (למשל תנועה בזמן אמת). הן יהיו לא חובה, והמדיניות תעודכן לפני כן. התאריך בראש העמוד מציין את השינוי האחרון.</p>
+    <p>אם המדיניות תשתנה, התאריך בראש העמוד יעודכן והאפליקציה תודיע לך על שינוי משמעותי. ראה גם את <a href="conditions.html#he">תנאי השימוש</a>.</p>
   </article>
 
   <!-- ===================== ENGLISH ===================== -->
   <article id="en" lang="en" dir="ltr" hidden>
     <h1>Privacy Policy</h1>
-    <p class="date">Last updated: November 4, 2026</p>
-    <div class="box">In short: RentaCourse has no accounts, no ads and no trackers. The app does not use your location. Everything is calculated on your phone, and your data stays there: RentaCourse has no server and receives nothing.</div>
+    <p class="date">Last updated: December 1, 2026</p>
+    <div class="box">In short: ShekelGo needs no account, no ads and no trackers. Your data stays on your phone. Only two things go to Google, and only when you analyze an offer: the screenshot (to read its text) and your location (to calculate the route). Payments go through Google Play: we never see your card. If you agree in Settings, anonymous figures about analyzed offers are also shared (see "Anonymous sharing").</div>
 
     <h2>Who we are</h2>
-    <p>RentaCourse is an Android app that helps independent couriers estimate how profitable a delivery offer is (₪ per hour, ₪ per km). Contact: <span class="contact">algorim259@gmail.com</span>.</p>
+    <p>ShekelGo (formerly RentaCourse) is an Android app published by Allan Altit (Israel) that helps independent couriers estimate how profitable a delivery offer is (₪ per hour, ₪ per km). It is not affiliated with any delivery app. Contact: <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>.</p>
 
     <h2>What the app uses</h2>
     <ul>
-      <li><strong>Screenshot</strong>: only when you tap the ⚡ bubble or pick a screenshot to scan. It is used to read the price, distance, number of stops and restaurant name shown in the offer. The text is read directly on your phone.</li>
+      <li><strong>Screenshot</strong>: only when you tap the ⚡ bubble or pick a screenshot to scan. It is used to read the price, distance, number of stops, restaurant name and customer address shown in the offer.</li>
+      <li><strong>Location</strong>: used while the bubble is on, including when the app is in the background, to calculate travel time you → restaurant → customer.</li>
       <li><strong>History</strong>: price, time, ₪/h, verdict and your "taken / skipped" choice for each analyzed offer.</li>
-      <li><strong>Settings</strong>: vehicle, speeds, verdict thresholds, daily goal, language.</li>
+      <li><strong>Learned riding</strong>: after "✓ Taken", the app uses your location to measure the order's timings (arrival and departure at the restaurant and customer) and learn your riding. If you close the bubble during that order, this tracking continues until the last delivery (2 hours at most), with an "Order in progress" notification that lets you stop it at any time; the screen is no longer read. Only these durations and averages (speed by time of day, wait per restaurant) are kept, on your phone. Your route is never stored.</li>
+      <li><strong>Settings</strong>, and your Google key if you enter one.</li>
     </ul>
 
     <h2>What stays on your phone</h2>
-    <p>Everything. History and settings are stored only on your phone. Screenshots are kept for 7 days at most (100 at most), then deleted automatically.</p>
+    <p>History and settings are stored only on your phone. Your Google key is encrypted. Screenshots are kept for 7 days at most (100 at most), then deleted automatically. Your location is never stored.</p>
 
-    <h2>What is sent</h2>
-    <p>Nothing you analyze. Text reading uses Google's ML Kit, which runs on the phone: the screenshot is not sent. ML Kit may send Google anonymous technical information (phone model, version, performance, a technical device identifier) for diagnostics and usage statistics, without sharing it with others, under the <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit terms</a>.</p>
+    <h2>What is sent to Google</h2>
+    <ul>
+      <li><strong>Google Cloud Vision</strong>: the screenshot is sent to read its text (Hebrew, Arabic, English, French).</li>
+      <li><strong>Google Maps Platform (Routes API)</strong>: your location and the addresses read from the offer, to calculate the route with live traffic.</li>
+    </ul>
+    <p>These requests happen only during an analysis. If you entered your own Google key, they go straight to Google. Otherwise they go through the ShekelGo server (Supabase, in Europe), which immediately forwards them to Google with the ShekelGo key: <strong>the server does not keep the screenshot, your location or the addresses</strong>. Google processes the data under its <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">privacy policy</a>.</p>
+
+    <h2>Your anonymous account</h2>
+    <p>To prevent abuse, the server gives you an anonymous account (no email, name or phone number). It only keeps: the number of your analyses (in total and for the day), your trial period, your subscription end date, your day passes, your referral code and, if you used someone's code, the link between your account and your referrer's. On Android, this account is linked to an anonymous code of your phone (the Android device ID, irreversibly scrambled: the real ID never leaves your phone). It is used only to avoid giving the free trial or a referral reward again when the app's data is cleared or the app is reinstalled.</p>
+
+    <h2>Payments, subscription and day pass</h2>
+    <p>The subscription and day passes are paid in Google Play: ShekelGo never sees your card or bank details. To know whether your subscription is active and to credit your passes, we use RevenueCat (United States), a service that specialises in subscriptions. RevenueCat receives the purchase details from Google Play (product, dates, renewal, country, purchase ID) and the anonymous identifier of your ShekelGo account. Our server only keeps your subscription end date, the number of your day passes and the IDs of pass purchases already counted (so they are never counted twice). No name, email, address or location is sent to RevenueCat. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's privacy policy</a>. You can cancel anytime in Google Play → Payments &amp; subscriptions.</p>
+
+    <h2>Referrals</h2>
+    <p>Every account has a referral code. If you enter another courier's code, the server records that your anonymous account was referred by theirs, so they get a free month when you pay your first month. Neither of you can see who the other is: they only see how many friends signed up and how many months they earned. Sharing your code (on WhatsApp, for example) is done with the app of your choice; ShekelGo has no access to your contacts.</p>
+
+    <h2>Anonymous sharing (optional)</h2>
+    <p>Off by default. If you turn it on (Settings → Privacy → "Share my offers"), each offer you analyze from then on is sent, without your name or any identifier of you or your phone, to a database hosted by Supabase, to improve verdicts. Sent: price, distance, stops, estimated time, ₪/h, ₪/km, verdict, your "taken / skipped" choice, the time (rounded to the quarter hour) and day, your plan and vehicle, the restaurant name and city, the measured wait and learned coefficients, the app version and phone model, the delivery app of the offer and, when you take several orders at once, a random code linking those orders (with their number and order).</p>
+    <p><strong>Never</strong> sent: screenshots, customer addresses, your location or route, your Google key. You can stop anytime with the same switch. Since nothing identifies you, offers already sent can't be found to be deleted.</p>
 
     <h2>What we don't do</h2>
-    <p>No selling of data, no ads, no trackers, no profiling, no location.</p>
+    <p>No selling of data, no ads, no trackers, no profiling. No analytics are sent without your consent (see "Anonymous sharing").</p>
 
     <h2>Customer addresses</h2>
-    <p>Screenshots may contain a customer's address. They never leave your phone and are deleted after 7 days at most.</p>
+    <p>Screenshots may contain a customer's address. They are used only to calculate the route, leave your phone only to Google as described above, and are deleted after 7 days at most.</p>
 
     <h2>Your rights and deletion</h2>
-    <p>You can delete everything at any time: Settings → Privacy → "Delete all my data". You can also remove permissions (display over other apps, notifications) in Android settings, or uninstall the app. For any question about your data, including under Israel's Protection of Privacy Law, write to the contact address above.</p>
+    <p>You can delete everything from your phone at any time: Settings → Privacy → "Delete all my data". You can also remove permissions (display over other apps, location, notifications) in Android settings, or uninstall the app. To have your anonymous account deleted from the server, or for any question about your data, including under Israel's Protection of Privacy Law, write to the contact address above with your referral code (Settings → Subscription).</p>
 
     <h2>Minimum age</h2>
-    <p>RentaCourse is meant for adult couriers and is not intended for anyone under 18.</p>
+    <p>ShekelGo is meant for adult couriers and is not intended for anyone under 18.</p>
 
     <h2>Changes</h2>
-    <p>A future version may offer extra options (for example live traffic). They will be optional, and this policy will be updated first. The date at the top shows the latest change.</p>
+    <p>If this policy changes, the date at the top will be updated, and the app will let you know about any significant change. See also our <a href="conditions.html#en">terms of use</a>.</p>
   </article>
 
   <!-- ===================== العربية ===================== -->
   <article id="ar" lang="ar" dir="rtl" hidden>
     <h1>سياسة الخصوصية</h1>
-    <p class="date">آخر تحديث: 4 نوفمبر 2026</p>
-    <div class="box">باختصار: لا يوجد في RentaCourse حسابات ولا إعلانات ولا تتبّع. التطبيق لا يستخدم موقعك. كل شيء يُحسب على هاتفك وبياناتك تبقى عليه: لا يملك RentaCourse خادماً ولا يتلقى أي شيء.</div>
+    <p class="date">آخر تحديث: 1 ديسمبر 2026</p>
+    <div class="box">باختصار: لا حاجة لإنشاء حساب في ShekelGo، ولا إعلانات ولا تتبّع. بياناتك تبقى على هاتفك. شيئان فقط يُرسلان إلى جوجل، وفقط عند تحليل عرض: صورة الشاشة (لقراءة النص) وموقعك (لحساب الطريق). الدفع يتم عبر Google Play: لا نرى بطاقتك أبداً. إذا وافقت في الإعدادات، تُرسل أيضاً أرقام بدون هوية عن العروض المحللة (انظر «المشاركة بدون هوية»).</div>
 
     <h2>من نحن</h2>
-    <p>RentaCourse تطبيق أندرويد يساعد عمّال التوصيل المستقلين على تقدير ربحية عرض التوصيل (₪ للساعة، ₪ للكيلومتر). للتواصل: <span class="contact">algorim259@gmail.com</span>.</p>
+    <p>‏ShekelGo (سابقاً RentaCourse) تطبيق أندرويد من إصدار ألان ألتيت (إسرائيل)، يساعد عمّال التوصيل المستقلين على تقدير ربحية عرض التوصيل (₪ للساعة، ₪ للكيلومتر). لا علاقة له بأي تطبيق توصيل. للتواصل: <a class="contact" href="mailto:algorim259@gmail.com">algorim259@gmail.com</a>.</p>
 
     <h2>ما يستخدمه التطبيق</h2>
     <ul>
-      <li><strong>صورة الشاشة</strong>: فقط عند الضغط على فقاعة ⚡ أو اختيار صورة للمسح. تُستخدم لقراءة السعر والمسافة وعدد المحطات واسم المطعم الظاهرة في العرض. يُقرأ النص مباشرة على هاتفك.</li>
+      <li><strong>صورة الشاشة</strong>: فقط عند الضغط على فقاعة ⚡ أو اختيار صورة للمسح. تُستخدم لقراءة السعر والمسافة وعدد المحطات واسم المطعم وعنوان الزبون الظاهرة في العرض.</li>
+      <li><strong>الموقع</strong>: يُستخدم طالما الفقاعة مفعّلة، حتى عندما يكون التطبيق في الخلفية، لحساب وقت الطريق أنت → المطعم → الزبون.</li>
       <li><strong>السجل</strong>: السعر والوقت و₪ للساعة والنتيجة واختيارك "قبلت / تخطيت" لكل عرض.</li>
-      <li><strong>الإعدادات</strong>: وسيلة النقل، السرعات، حدود النتيجة، الهدف اليومي، اللغة.</li>
+      <li><strong>القيادة المتعلَّمة</strong>: بعد "✓ قبلت"، يستخدم التطبيق موقعك لقياس أوقات الطلب (الوصول والمغادرة من المطعم والزبون) وتعلّم قيادتك. إذا أغلقت الفقاعة أثناء هذا الطلب، يستمر القياس حتى آخر توصيل (ساعتان كحد أقصى)، مع إشعار «طلب جارٍ» يتيح لك إيقافه في أي وقت؛ ولا تُقرأ الشاشة بعد ذلك. تُحفظ هذه الأوقات والمتوسطات فقط (السرعة حسب الساعة، الانتظار حسب المطعم) على هاتفك. لا يُحفظ مسارك أبداً.</li>
+      <li><strong>الإعدادات</strong>، ومفتاح جوجل إن أدخلته.</li>
     </ul>
 
     <h2>ما يبقى على هاتفك</h2>
-    <p>كل شيء. السجل والإعدادات محفوظة على هاتفك فقط. تُحفظ صور الشاشة 7 أيام كحد أقصى (100 صورة كحد أقصى) ثم تُحذف تلقائياً.</p>
+    <p>السجل والإعدادات محفوظة على هاتفك فقط. مفتاح جوجل مشفّر. تُحفظ صور الشاشة 7 أيام كحد أقصى (100 صورة كحد أقصى) ثم تُحذف تلقائياً. موقعك لا يُحفظ أبداً.</p>
 
-    <h2>ما يُرسل</h2>
-    <p>لا شيء مما تحلله. تستخدم قراءة النص ML Kit من جوجل، الذي يعمل على الهاتف: لا تُرسل صورة الشاشة. قد يرسل ML Kit إلى جوجل معلومات تقنية بدون هوية (طراز الهاتف، الإصدار، الأداء، معرّف تقني للجهاز) للتشخيص وإحصاءات الاستخدام، دون مشاركتها مع آخرين، وفق <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">شروط ML Kit</a>.</p>
+    <h2>ما يُرسل إلى جوجل</h2>
+    <ul>
+      <li><strong>Google Cloud Vision</strong>: تُرسل صورة الشاشة لقراءة النص (العبرية، العربية، الإنجليزية، الفرنسية).</li>
+      <li><strong>Google Maps Platform (Routes API)</strong>: موقعك والعناوين المقروءة من العرض، لحساب الطريق مع حركة المرور الحية.</li>
+    </ul>
+    <p>يتم الإرسال فقط أثناء تحليل عرض. إذا أدخلت مفتاح جوجل الخاص بك، تُرسل البيانات مباشرة إلى جوجل. وإلا فإنها تمر عبر خادم ShekelGo (Supabase، في أوروبا) الذي يحوّلها فوراً إلى جوجل بمفتاح ShekelGo: <strong>الخادم لا يحتفظ بصورة الشاشة ولا بموقعك ولا بالعناوين</strong>. تعالج جوجل البيانات وفق <a href="https://policies.google.com/privacy?hl=ar" target="_blank" rel="noopener">سياسة الخصوصية الخاصة بها</a>.</p>
+
+    <h2>حسابك بدون هوية</h2>
+    <p>لمنع إساءة الاستخدام، يمنحك الخادم حساباً بدون هوية (بلا بريد إلكتروني أو اسم أو رقم هاتف). يحتفظ فقط بـ: عدد تحليلاتك (الإجمالي واليومي)، فترة التجربة، تاريخ انتهاء اشتراكك، تذاكر اليوم الخاصة بك، رمز الإحالة الخاص بك، وإذا استخدمت رمز شخص آخر، الربط بين حسابك وحساب من أحالك. على أندرويد، يرتبط هذا الحساب برمز مجهول لهاتفك (معرّف جهاز أندرويد، مشفّر بطريقة لا رجعة فيها: المعرّف الحقيقي لا يغادر هاتفك أبداً). يُستخدم فقط لعدم منح التجربة المجانية أو مكافأة الإحالة مرة أخرى عند مسح بيانات التطبيق أو إعادة تثبيته.</p>
+
+    <h2>الدفع والاشتراك وتذكرة اليوم</h2>
+    <p>يُدفع الاشتراك وتذاكر اليوم عبر Google Play: لا يرى ShekelGo بطاقتك أو بياناتك البنكية أبداً. لمعرفة ما إذا كان اشتراكك فعّالاً ولإضافة تذاكرك، نستخدم RevenueCat (الولايات المتحدة)، وهي خدمة متخصصة في الاشتراكات. تتلقى RevenueCat من Google Play معلومات الشراء (المنتج، التواريخ، التجديد، البلد، معرّف الشراء) والمعرّف المجهول لحسابك في ShekelGo. لا يحتفظ خادمنا إلا بتاريخ انتهاء اشتراكك وعدد تذاكر اليوم ومعرّفات مشتريات التذاكر التي احتُسبت (حتى لا تُحتسب مرتين). لا يُرسل إلى RevenueCat أي اسم أو بريد إلكتروني أو عنوان أو موقع. راجع <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">سياسة الخصوصية لـ RevenueCat</a>. يمكنك الإلغاء في أي وقت من Google Play ← الدفعات والاشتراكات.</p>
+
+    <h2>الإحالة</h2>
+    <p>لكل حساب رمز إحالة. إذا أدخلت رمز عامل توصيل آخر، يسجّل الخادم أن حسابك بدون هوية جاء بإحالة من حسابه، ليحصل على شهر مجاني عندما تدفع شهرك الأول. لا يرى أي منكما هوية الآخر: يرى فقط عدد الأصدقاء الذين سجّلوا وعدد الأشهر التي ربحها. مشاركة رمزك (عبر واتساب مثلاً) تتم بالتطبيق الذي تختاره؛ لا يصل ShekelGo إلى جهات اتصالك.</p>
+
+    <h2>المشاركة بدون هوية (اختيارية)</h2>
+    <p>معطّلة افتراضياً. إذا فعّلتها (الإعدادات ← الخصوصية ← «شارك عروضي»)، يُرسل كل عرض تحلله بعد ذلك، بدون اسمك وبدون أي معرّف لك أو لهاتفك، إلى قاعدة بيانات مستضافة لدى Supabase، لتحسين النتائج. يُرسل: السعر، المسافة، التوقفات، الوقت المقدّر، ₪/ساعة، ₪/كم، النتيجة، اختيارك «قبلت / تخطيت»، الوقت (لأقرب ربع ساعة) واليوم، باقتك ووسيلة النقل، اسم المطعم ومدينته، وقت الانتظار المقاس والمعاملات المتعلَّمة، إصدار التطبيق وطراز الهاتف، تطبيق التوصيل الخاص بالعرض، وعندما تأخذ عدة طلبات معاً، رمز عشوائي يربط بينها (مع عددها وترتيبها).</p>
+    <p><strong>لا يُرسل أبداً</strong>: صور الشاشة، عناوين الزبائن، موقعك أو طريقك، مفتاح جوجل. يمكنك الإيقاف في أي وقت بنفس المفتاح. لأنه لا شيء يدل عليك، لا يمكن العثور على العروض المرسلة لحذفها.</p>
 
     <h2>ما لا نفعله</h2>
-    <p>لا بيع للبيانات، لا إعلانات، لا تتبّع، لا تنميط، لا موقع.</p>
+    <p>لا بيع للبيانات، لا إعلانات، لا تتبّع، لا تنميط. لا تُرسل أي إحصاءات بدون موافقتك (انظر «المشاركة بدون هوية»).</p>
 
     <h2>عناوين الزبائن</h2>
-    <p>قد تحتوي صور الشاشة على عنوان زبون. لا تغادر هاتفك أبداً وتُحذف بعد 7 أيام كحد أقصى.</p>
+    <p>قد تحتوي صور الشاشة على عنوان زبون. تُستخدم فقط لحساب الطريق، ولا تغادر هاتفك إلا إلى جوجل كما هو موضّح أعلاه، وتُحذف بعد 7 أيام كحد أقصى.</p>
 
     <h2>حقوقك والحذف</h2>
-    <p>يمكنك حذف كل شيء في أي وقت: الإعدادات ← الخصوصية ← "احذف كل بياناتي". يمكنك أيضاً سحب الأذونات (العرض فوق التطبيقات الأخرى، الإشعارات) من إعدادات أندرويد، أو حذف التطبيق. لأي سؤال عن بياناتك، بما في ذلك وفق قانون حماية الخصوصية الإسرائيلي، راسلنا على عنوان التواصل أعلاه.</p>
+    <p>يمكنك حذف كل شيء من هاتفك في أي وقت: الإعدادات ← الخصوصية ← "احذف كل بياناتي". يمكنك أيضاً سحب الأذونات (العرض فوق التطبيقات الأخرى، الموقع، الإشعارات) من إعدادات أندرويد، أو حذف التطبيق. لحذف حسابك بدون هوية من الخادم، أو لأي سؤال عن بياناتك، بما في ذلك وفق قانون حماية الخصوصية الإسرائيلي، راسلنا على عنوان التواصل أعلاه مع ذكر رمز الإحالة الخاص بك (الإعدادات ← الاشتراك).</p>
 
     <h2>الحد الأدنى للعمر</h2>
-    <p>RentaCourse مخصص لعمّال التوصيل البالغين وليس لمن هم دون 18 عاماً.</p>
+    <p>‏ShekelGo مخصص لعمّال التوصيل البالغين وليس لمن هم دون 18 عاماً.</p>
 
     <h2>التعديلات</h2>
-    <p>قد يقدّم إصدار مستقبلي خيارات إضافية (مثل حركة المرور الحية). ستكون اختيارية، وستُحدَّث هذه السياسة قبل ذلك. يشير التاريخ أعلى الصفحة إلى آخر تعديل.</p>
+    <p>إذا تغيّرت هذه السياسة، سيُحدَّث التاريخ أعلى الصفحة وسيُعلمك التطبيق بأي تغيير مهم. انظر أيضاً <a href="conditions.html#ar">شروط الاستخدام</a>.</p>
   </article>
 
-  <footer>RentaCourse · 2026</footer>
+  <footer>ShekelGo · 2026</footer>
 </div>
 
 <script>
@@ -228,10 +305,8 @@
     document.querySelectorAll('nav button').forEach(function (b) {
       b.addEventListener('click', function () { show(b.getAttribute('data-lang')); });
     });
-    var nav = ((navigator.language || 'fr').slice(0, 2)).replace('iw', 'he');
-    show((location.hash || '').replace('#', '') || nav);
+    show((location.hash || '').replace('#', '') || 'fr');
   })();
 </script>
-
 </body>
 </html>
