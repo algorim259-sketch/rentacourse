@@ -1915,12 +1915,14 @@ const mr = n => Math.round(n).toLocaleString('fr-FR') + ' ₪';
 const sgn = n => (n >= 0 ? '+' : '−') + mr(Math.abs(n));
 const curMonth = () => todayStr().slice(0, 7);
 const BDN = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
-// Gains du mois : ceux de l'onglet Gains, plus les anciens gains du compteur pour les jours absents de l'onglet Gains
+// Gains du mois : ceux de l'onglet Gains, plus les anciens gains du compteur d'avant le premier jour de l'onglet Gains
 function bEarn(k) {
   const days = {};
   for (const d in state.earnings) if (d.startsWith(k)) { const e = state.earnings[d], v = dayTotal(e); if (v > 0) days[d] = { d, a: v, src: 't', n: Object.keys(e.apps).map(pName).join(', ') }; }
+  // L'onglet Gains fait foi à partir de son premier jour noté : l'ancien compteur ne compte qu'avant cette date
+  const first = Object.keys(state.earnings).filter(d => dayTotal(state.earnings[d]) > 0).sort()[0];
   for (const e of B().entries) {
-    if (!e.d.startsWith(k) || (days[e.d] && days[e.d].src === 't')) continue;
+    if (!e.d.startsWith(k) || (first && e.d >= first) || (days[e.d] && days[e.d].src === 't')) continue;
     const x = days[e.d] = days[e.d] || { d: e.d, a: 0, src: 'b', n: e.app, ids: [] };
     x.a += +e.a || 0; x.ids.push(e.id);
   }
