@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /tableau/
+Sitemap: https://algorim259-sketch.github.io/rentacourse/sitemap.xml
