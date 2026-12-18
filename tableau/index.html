@@ -350,6 +350,11 @@ summary { font-weight: 800; }
 </button>
 <nav class="tabs" id="tabs" aria-label="Onglets"></nav>
 <dialog id="dlg"></dialog>
+<!-- Champs de fichier hors de #app : ils ne sont pas effacés quand la page se redessine au retour du sélecteur -->
+<input type="file" id="budgetFile" hidden>
+<input type="file" id="wPhotoFile" accept="image/*" capture="environment" hidden>
+<input type="file" id="wPhotoGal" accept="image/*" hidden>
+<input type="file" id="platFile" accept="image/*" capture="environment" hidden>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button class="linkbtn" id="toastUndo" hidden>Annuler</button></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
@@ -1404,7 +1409,7 @@ function poidsJourHTML(s) {
     mn.slots.filter(x => !x[2]).map(x => '<p class="small muted" style="margin-top:8px">' + esc(x[1]) + '</p>').join('') + '<p class="small muted">' + esc(mn.tot) + '</p></div>';
   const j = r.journal || [];
   h += '<div class="card stack"><h3>📸 Photo de mon plat</h3><p class="small muted">Prends ton plat en photo : elle part dans l’application Claude avec la question déjà écrite. Claude te donne les calories, tu reviens ici et tu les entres.</p>' +
-    '<label class="btn primary block" for="platFile">📷 Prendre mon plat en photo</label><input type="file" id="platFile" accept="image/*" capture="environment" hidden>' +
+    '<label class="btn primary block" for="platFile">📷 Prendre mon plat en photo</label>' +
     '<button class="linkbtn" data-act="platKcal">J’ai déjà la réponse de Claude : entrer les calories</button></div>';
   h += '<div class="card stack"><h3>📓 J’ai mangé autre chose</h3><p class="small muted">Écris ce que tu as mangé ou bu. Si tu connais les calories, tape-les ; sinon une estimation est faite pour les aliments courants (pita, shawarma, Bamba…).</p>' +
     '<input type="text" id="jText" placeholder="Ex. 1 pita au blé complet" enterkeyhint="done"><div class="addrow"><input type="number" id="jKcal" inputmode="numeric" placeholder="kcal (facultatif)"><button class="btn primary" data-act="jAdd">Ajouter</button></div>' +
@@ -1448,8 +1453,8 @@ function peseeHTML(today) {
   h += '<div class="card stack"><h3>📸 Photo du mois</h3>' +
     (pi.photo ? '<p class="ok-t"><b>✓ Photo de ' + mn + ' prise</b> le ' + parse(pi.photo).getDate() + '.</p><p class="small muted">Prochaine photo en ' + monthName(addMonths(pi.month, 1)).toLowerCase() + ', le jour de la pesée.</p>'
       : '<p class="small">Une photo par mois, de préférence le jour de la pesée : même endroit, même lumière, même tenue. La photo de ' + mn + ' n’est pas encore prise.</p>') +
-    '<label class="btn ' + (pi.photo ? '' : 'primary ') + 'block" for="wPhotoFile">📷 ' + (pi.photo ? 'Reprendre la photo de ' + mn : 'Prendre la photo de ' + mn) + '</label><input type="file" id="wPhotoFile" accept="image/*" capture="environment" hidden>' +
-    '<label class="btn ghost block" for="wPhotoGal">🖼️ Choisir une photo dans ma galerie</label><input type="file" id="wPhotoGal" accept="image/*" hidden></div>';
+    '<label class="btn ' + (pi.photo ? '' : 'primary ') + 'block" for="wPhotoFile">📷 ' + (pi.photo ? 'Reprendre la photo de ' + mn : 'Prendre la photo de ' + mn) + '</label>' +
+    '<label class="btn ghost block" for="wPhotoGal">🖼️ Choisir une photo dans ma galerie</label></div>';
   h += '<div class="card stack"><h3>🖼️ Mes photos</h3><div id="wgal"><p class="small muted">Chargement…</p></div><p class="small muted">Les photos restent uniquement sur ton téléphone. Elles ne sont pas dans le fichier de sauvegarde.</p></div>';
   // Historique des pesées
   const l = weighList();
@@ -2017,7 +2022,7 @@ async function bImportFromHash() {
 }
 function bImportCard() {
   return '<div class="card stack"><h3>📥 Importer mon budget</h3><p class="small muted">Choisis le fichier « mon-budget.json » : tes dépenses, budgets, rentrées fixes et ton objectif arrivent ici. Ils restent seulement sur ce téléphone.</p>' +
-    '<label class="btn primary block" for="budgetFile">Choisir le fichier</label><input type="file" id="budgetFile" hidden></div>';
+    '<label class="btn primary block" for="budgetFile">Choisir le fichier</label></div>';
 }
 document.addEventListener('change', e => {
   if (e.target.id !== 'budgetFile') return;
