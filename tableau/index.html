@@ -1998,9 +1998,26 @@ function budgetHTML(today) {
   }
   return h + '</div></section>';
 }
+function bApply(o, ask) {
+  if (!o || !Array.isArray(o.fixed) || !Array.isArray(o.variable) || !Array.isArray(o.spend)) throw new Error('format');
+  if (ask && (B().fixed.length || B().spend.length) && !confirm('Remplacer le budget actuel par celui-ci ?')) return;
+  state.budget = normalize(Object.assign({}, state, { budget: o })).budget;
+  state.settings.tab = 'budget'; ui.bTab = 'mois'; save(); render(); toast('✓ Budget importé');
+}
+// Import par lien : …/tableau/#budget=<données compressées> (les données ne partent jamais au serveur)
+async function bImportFromHash() {
+  const m = location.hash.match(/^#budget=([A-Za-z0-9_-]+)$/); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/'), bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const txt = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    bApply(JSON.parse(txt), true);
+  } catch (e) { alert('Le lien du budget n’a pas pu être lu.'); }
+}
 function bImportCard() {
   return '<div class="card stack"><h3>📥 Importer mon budget</h3><p class="small muted">Choisis le fichier « mon-budget.json » : tes dépenses, budgets, rentrées fixes et ton objectif arrivent ici. Ils restent seulement sur ce téléphone.</p>' +
-    '<label class="btn primary block" for="budgetFile">Choisir le fichier</label><input type="file" id="budgetFile" accept=".json,application/json" hidden></div>';
+    '<label class="btn primary block" for="budgetFile">Choisir le fichier</label><input type="file" id="budgetFile" hidden></div>';
 }
 document.addEventListener('change', e => {
   if (e.target.id !== 'budgetFile') return;
@@ -2010,8 +2027,7 @@ document.addEventListener('change', e => {
     try {
       const o = JSON.parse(r.result);
       if (!o || !Array.isArray(o.fixed) || !Array.isArray(o.variable) || !Array.isArray(o.spend)) throw new Error('format');
-      if ((B().fixed.length || B().spend.length) && !confirm('Remplacer le budget actuel par celui du fichier ?')) return;
-      state.budget = normalize(Object.assign({}, state, { budget: o })).budget; save(); render(); toast('Budget importé');
+      bApply(o, true);
     } catch (err) { alert('Ce fichier n’est pas un budget valide.'); }
   };
   r.readAsText(f);
@@ -2414,6 +2430,7 @@ $('#importFile').addEventListener('change', e => {
   r.onload = () => {
     try {
       const o = JSON.parse(r.result);
+      if (o && Array.isArray(o.fixed) && Array.isArray(o.variable) && Array.isArray(o.spend)) { bApply(o, true); return; }
       if (!o || !Array.isArray(o.tasks) || !o.bank || !Array.isArray(o.goals)) throw new Error('format');
       if (!confirm('Remplacer toutes les données actuelles par cette sauvegarde ?')) return;
       delete o.app; delete o.exportedAt;
@@ -2720,6 +2737,8 @@ document.addEventListener('toggle', e => { if (e.target.dataset && e.target.data
 /* ---------- Démarrage ---------- */
 prune();
 render();
+bImportFromHash();
+window.addEventListener('hashchange', bImportFromHash);
 fetchWeather(false);
 setInterval(() => {
   const t = now(); const key = ymd(t) + '|' + t.getHours() + '|' + shabbatNow(t).active;
