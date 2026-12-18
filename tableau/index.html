@@ -302,6 +302,9 @@ summary { font-weight: 800; }
 .hero.sport { background: linear-gradient(135deg, #f97316 0%, #ec4899 100%); box-shadow: 0 12px 30px rgba(236,72,153,.28); }
 .hero.fam { background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%); box-shadow: 0 12px 30px rgba(139,92,246,.3); }
 .hero.gains { background: linear-gradient(135deg, #0f766e 0%, #10b981 100%); box-shadow: 0 12px 30px rgba(15,118,110,.3); }
+.hero.forme { background: linear-gradient(135deg, #6366f1 0%, #f97316 100%); box-shadow: 0 12px 30px rgba(99,102,241,.28); }
+.hero.budget { background: linear-gradient(135deg, #2563eb 0%, #10b981 100%); box-shadow: 0 12px 30px rgba(37,99,235,.28); }
+.bigbtn { min-height: 64px; font-size: 19px; }
 .hero.projets { background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%); box-shadow: 0 12px 30px rgba(14,165,233,.28); }
 :root[data-theme="dark"] .hero { box-shadow: none; }
 :root[data-theme="night"] .hero { background: var(--card2); color: var(--text); box-shadow: none; }
@@ -368,6 +371,7 @@ const THEMES = [
 const TL = Object.fromEntries(THEMES);
 const IDEA_THEMES = ['enfants', 'sport', 'alimentation', 'meilleur'];
 const DEFAULT_PLATFORMS = [{ id: 'wolt', name: 'Wolt' }, { id: 'fruits', name: 'Fruits et légumes' }, { id: 'mishlocha', name: 'Mishlocha' }, { id: 'tenbis', name: '10bis' }, { id: 'gett', name: 'Gett' }];
+const BUDGET_SEED = { fuel: 65, incomes: [], goal: { n: 'Mon objectif', total: 0, have: 0, haveN: 'Déjà là' }, entries: [], fixed: [], variable: [], spend: [], days: [0, 2, 4] };
 const TYPES = { travail: 'Travail', conge: 'Congé', vendredi: 'Vendredi', shabbat: 'Shabbat' };
 
 /* ---------- Banque de tâches de départ (c = court, l = long) ---------- */
@@ -593,7 +597,15 @@ function normalize(o) {
   s.wprof = Object.assign({ taille: 186, age: 31, act: 1.5, deficit: 700, stepGoal: 10000, trStart: null, trPhase: null }, s.wprof || {});
   if (!Array.isArray(s.platforms) || !s.platforms.length) s.platforms = DEFAULT_PLATFORMS.map(x => ({ ...x }));
   for (const d in s.earnings) { const e = s.earnings[d]; if (e && !e.apps) { s.earnings[d] = { apps: e.amount > 0 ? { autre: e.amount } : {}, hours: e.hours || 0 }; } }
-  if (s.settings.tab === 'famille') s.settings.tab = 'enfants';
+  if (s.settings.tab === 'pesee') s.settings.tab = 'poids';
+  if (s.settings.tab === 'sommeil' || s.settings.tab === 'sport') s.settings.tab = 'forme';
+  if (!['poids', 'forme', 'gains', 'budget', 'reglages'].includes(s.settings.tab)) s.settings.tab = 'poids';
+  if (!s.budget || typeof s.budget !== 'object') s.budget = JSON.parse(JSON.stringify(BUDGET_SEED));
+  for (const k of ['entries', 'fixed', 'variable', 'incomes', 'spend']) if (!Array.isArray(s.budget[k])) s.budget[k] = [];
+  if (!Array.isArray(s.budget.days)) s.budget.days = [0, 2, 4];
+  if (!s.budget.goal) s.budget.goal = { n: 'Mon objectif', total: 0, have: 0, haveN: 'Déjà là' };
+  if (!Array.isArray(s.dreams)) s.dreams = [];
+  if (!s.good || typeof s.good !== 'object') s.good = {};
   if (!s.skill || typeof s.skill !== 'object') s.skill = { start: null, offset: 0, done: {} };
   if (!s.skill.done) s.skill.done = {};
   s.skill.offset = +s.skill.offset || 0;
@@ -812,7 +824,7 @@ function ringSVG(p, txt) {
   return '<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bgc" cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="' + (314.16 * (1 - p)).toFixed(1) + '" transform="rotate(-90 60 60)"/><text x="60" y="69" text-anchor="middle">' + txt + '</text></svg>';
 }
 function hero(o) {
-  return '<div class="hero ' + (o.cls || '') + '"><div class="top"><div><h1>' + o.title + '</h1>' + (o.badge || '') + '</div><div style="display:flex;gap:8px">' + (o.right || '') + '</div></div>' +
+  return '<div class="hero ' + (o.cls || '') + '"><div class="top"><div><h1>' + o.title + '</h1>' + (o.badge || '') + '</div><div style="display:flex;gap:8px">' + (o.right != null ? o.right : themeBtn() + '<button class="hbtn" data-act="goTab" data-tab="reglages" aria-label="Réglages">' + GEAR_SVG + '</button>') + '</div></div>' +
     '<div class="ringrow">' + (o.emoji ? '<div class="hemoji" aria-hidden="true">' + o.emoji + '</div>' : ringSVG(o.p, o.ptxt != null ? o.ptxt : Math.round((o.p || 0) * 100) + '%')) +
     '<div><div class="big">' + o.big + '</div>' + (o.line ? '<div class="hl">' + o.line + '</div>' : '') + (o.msg ? '<div class="msg">' + o.msg + '</div>' : '') + '</div></div>' + (o.after || '') + '</div>';
 }
@@ -848,10 +860,15 @@ function heroFor(tab, today) {
     return hero({ cls: 'poids', title: '🔥 Calories et repas', badge: '<br><span class="badge">109 → 86 kg · 22 mai 2027</span>', p: pc,
       big: kg(cur), line: kg(W0 - cur) + ' perdus · encore ' + kg(cur - WT), msg: '🔥 ' + fmtN(e.total) + ' / ' + fmtN(nd.cible) + ' kcal aujourd’hui · 💧 ' + cups(today) + ' / ' + CUPS + ' verres' });
   }
+  if (tab === 'sommeil' && sleepingSince()) {
+    const st = sleepingSince(), mins = Math.max(0, Math.round((now() - st) / 60000));
+    return hero({ cls: 'sommeil', title: '😴 Bonne nuit', badge: '<br><span class="badge">Couché à ' + hm(st) + '</span>', p: mins / 480, ptxt: Math.floor(mins / 60) + 'h' + pad(mins % 60),
+      big: 'Tu dors depuis ' + dur(mins), line: 'Appuie sur « Je me réveille » en te levant' });
+  }
   if (tab === 'sommeil') {
     const m = sleepMins(today), d7 = [0, 1, 2, 3, 4, 5, 6].map(i => sleepMins(addDays(today, -i))).filter(v => v);
     return hero({ cls: 'sommeil', title: '😴 Mon sommeil', badge: '<br><span class="badge">Objectif : 7 à 8 h par nuit</span>', p: m ? m / 480 : 0, ptxt: m ? Math.floor(m / 60) + 'h' + pad(m % 60) : '—',
-      big: m ? 'Nuit : ' + dur(m) : 'Nuit pas encore notée', line: d7.length ? 'Moyenne sur 7 jours : ' + dur(Math.round(d7.reduce((a, b) => a + b, 0) / d7.length)) : 'Note ton heure de coucher et de lever',
+      big: m ? 'Nuit : ' + dur(m) : 'Nuit pas encore notée', line: d7.length ? 'Moyenne sur 7 jours : ' + dur(Math.round(d7.reduce((a, b) => a + b, 0) / d7.length)) : 'Appuie sur « Je vais dormir » le soir',
       msg: m ? (m >= 420 ? 'Bien dormi.' : m >= 360 ? 'Un peu court.' : 'Nuit courte : couche-toi plus tôt ce soir.') : '' });
   }
   if (tab === 'sport') {
@@ -1119,7 +1136,7 @@ const toMin = t => { if (!t) return null; const [h, m] = t.split(':').map(Number
 function sleepMins(d) { const s = state.sleep[d]; if (!s || !s.c || !s.l) return null; const v = (toMin(s.l) - toMin(s.c) + 1440) % 1440; return v > 0 ? v : null; }
 const dur = m => Math.floor(m / 60) + ' h ' + pad(m % 60);
 const slCls = m => m >= 420 ? 'ok' : m >= 360 ? 'warn' : 'bad';
-function sleepHTML(today) {
+function oldSleepHTML(today) {
   const s = state.sleep[today] || {}, m = sleepMins(today), y = addDays(today, -1);
   let h = '<section id="sommeil"><h2>🛏️ Cette nuit</h2><div class="card stack">' +
     '<p class="small muted">Nuit de ' + dayName(y).toLowerCase() + ' à ' + dayName(today).toLowerCase() + '</p>' +
@@ -1431,7 +1448,8 @@ function peseeHTML(today) {
   h += '<div class="card stack"><h3>📸 Photo du mois</h3>' +
     (pi.photo ? '<p class="ok-t"><b>✓ Photo de ' + mn + ' prise</b> le ' + parse(pi.photo).getDate() + '.</p><p class="small muted">Prochaine photo en ' + monthName(addMonths(pi.month, 1)).toLowerCase() + ', le jour de la pesée.</p>'
       : '<p class="small">Une photo par mois, de préférence le jour de la pesée : même endroit, même lumière, même tenue. La photo de ' + mn + ' n’est pas encore prise.</p>') +
-    '<label class="btn ' + (pi.photo ? '' : 'primary ') + 'block" for="wPhotoFile">' + (pi.photo ? 'Reprendre la photo de ' + mn : 'Prendre la photo de ' + mn) + '</label><input type="file" id="wPhotoFile" accept="image/*" capture="environment" hidden></div>';
+    '<label class="btn ' + (pi.photo ? '' : 'primary ') + 'block" for="wPhotoFile">📷 ' + (pi.photo ? 'Reprendre la photo de ' + mn : 'Prendre la photo de ' + mn) + '</label><input type="file" id="wPhotoFile" accept="image/*" capture="environment" hidden>' +
+    '<label class="btn ghost block" for="wPhotoGal">🖼️ Choisir une photo dans ma galerie</label><input type="file" id="wPhotoGal" accept="image/*" hidden></div>';
   h += '<div class="card stack"><h3>🖼️ Mes photos</h3><div id="wgal"><p class="small muted">Chargement…</p></div><p class="small muted">Les photos restent uniquement sur ton téléphone. Elles ne sont pas dans le fichier de sauvegarde.</p></div>';
   // Historique des pesées
   const l = weighList();
@@ -1470,7 +1488,7 @@ function poidsProgresHTML(today) {
   const lost = W0 - cur, left = cur - WT, pc = Math.max(0, Math.min(100, lost / (W0 - WT) * 100));
   const weeksLeft = NW - lastN, req = weeksLeft > 0 ? left / weeksLeft : 0, days = Math.max(0, Math.round((parse(W_END) - parse(today)) / 864e5));
   let h = '<div><h1 class="ptitle">Mes progrès</h1><p class="psub">109 kg → 86 kg · objectif le 22 mai 2027</p></div>';
-  if (!ent.length) h += '<div class="card stack"><p><b>Aucune pesée pour l’instant.</b></p><p class="small muted">Entre ta dernière pesée dans l’onglet ⚖️ Pesée : tes progrès se rempliront tout seuls.</p><button class="btn primary block" data-act="goTab" data-tab="pesee">Entrer ma pesée</button></div>';
+  if (!ent.length) h += '<div class="card stack"><p><b>Aucune pesée pour l’instant.</b></p><p class="small muted">Entre ta dernière pesée dans ⚖️ Pesée : tes progrès se rempliront tout seuls.</p><button class="btn primary block" data-act="goTab" data-tab="pesee">Entrer ma pesée</button></div>';
   h += '<div class="card stack"><h3>🏁 Vers les 86 kg</h3><div class="bar" style="height:16px"><i style="width:' + pc + '%"></i></div><div class="goalhead small muted" style="font-weight:800"><span>109 kg</span><span>' + Math.round(pc) + ' %</span><span>86 kg</span></div></div>';
   h += '<div class="kpis">' + [['⚖️', kg(cur), 'Poids actuel'], ['🔥', kg(lost), 'Perdus'], ['🎯', kg(left), 'Restants'], ['⏳', days + ' j', 'Avant le 22 mai'], ['📉', req.toFixed(2).replace('.', ',') + ' kg', 'Par semaine requis'], ['🏆', wStreak(today) + ' j', 'Série en cours']]
     .map(([e, a, b]) => '<div class="kpi"><div class="e">' + e + '</div><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>';
@@ -1487,7 +1505,7 @@ function poidsMenusHTML(today) {
   let h = '<div class="seg">' + MENUS.map((m, i) => '<button data-act="menuDay" data-v="' + i + '" aria-pressed="' + (sel === i) + '">' + m.short + '</button>').join('') + '<button data-act="menuDay" data-v="7" aria-pressed="' + (sel === 7) + '">Courses</button></div>';
   if (sel === 7) return h + '<div class="card stack"><h3>🛒 Liste de courses</h3><p class="small muted">Produits courants en Israël. Repère « 5 % » ou « 0 % » et « ללא סוכר » (sans sucre) sur les étiquettes.</p>' + COURSES.map(([a, b]) => '<div class="rule"><b>' + a + '</b><br><span class="small">' + b + '</span></div>').join('') + '</div>';
   const m = MENUS[sel];
-  return h + '<div class="card stack"><h3>' + esc(m.type) + '</h3>' + m.slots.map(([t, x, k]) => '<div class="rule"><b>' + esc(t) + '</b> · ' + esc(x) + (k ? '<br><span class="small muted">' + esc(k) + '</span>' : '') + '</div>').join('') + '<p class="small"><b>' + esc(m.tot) + '</b></p><p class="small muted">Les jours où tu changes travail et congé, l’onglet « Jour » prend tout seul le bon menu.</p></div>';
+  return h + '<div class="card stack"><h3>' + esc(m.type) + '</h3>' + m.slots.map(([t, x, k]) => '<div class="rule"><b>' + esc(t) + '</b> · ' + esc(x) + (k ? '<br><span class="small muted">' + esc(k) + '</span>' : '') + '</div>').join('') + '<p class="small"><b>' + esc(m.tot) + '</b></p><p class="small muted">Les jours où tu changes travail et congé, « Calories et repas » prend tout seul le bon menu.</p></div>';
 }
 function poidsPlanHTML() {
   const pr = state.wprof, nd = needs();
@@ -1508,10 +1526,10 @@ function poidsPlanHTML() {
     '<p class="small muted">Métabolisme de base ≈ ' + fmtN(nd.bmr) + ' kcal ; dépense totale ≈ ' + fmtN(nd.tdee) + ' kcal par jour. Cible ≈ ' + fmtN(nd.cible) + ' kcal par jour (plancher de sécurité 1 800 kcal) ; protéines ≈ ' + nd.prot + ' g par jour.</p></div>';
 }
 function poidsHTML(today) {
-  const sub = ui.wTab || 'progres';
+  const sub = ui.wTab || 'pesee';
   let h = '<section id="poids"><div class="subtabs">' +
-    [['progres', '📈 Progrès'], ['jour', '🔥 Calories et repas'], ['menus', '🍽️ Menus'], ['plan', '🗺️ Plan']].map(([k, l]) => '<button data-act="wTab" data-v="' + k + '" aria-pressed="' + (k === sub) + '">' + l + '</button>').join('') + '</div><div class="stack">';
-  h += sub === 'progres' ? poidsProgresHTML(today) : sub === 'menus' ? poidsMenusHTML(today) : sub === 'plan' ? poidsPlanHTML() : poidsJourHTML(today);
+    [['pesee', '⚖️ Pesée'], ['progres', '📈 Progrès'], ['jour', '🔥 Calories et repas'], ['menus', '🍽️ Menus'], ['plan', '🗺️ Plan']].map(([k, l]) => '<button data-act="wTab" data-v="' + k + '" aria-pressed="' + (k === sub) + '">' + l + '</button>').join('') + '</div><div class="stack">';
+  h += sub === 'pesee' ? peseeHTML(today) : sub === 'progres' ? poidsProgresHTML(today) : sub === 'menus' ? poidsMenusHTML(today) : sub === 'plan' ? poidsPlanHTML() : poidsJourHTML(today);
   return h + '</div></section>';
 }
 
@@ -1614,7 +1632,7 @@ document.addEventListener('change', async e => {
   platDialog();
 });
 document.addEventListener('change', async e => {
-  if (e.target.id !== 'wPhotoFile') return;
+  if (e.target.id !== 'wPhotoFile' && e.target.id !== 'wPhotoGal') return;
   const f = e.target.files && e.target.files[0]; if (!f) return;
   const d = todayStr(), m = d.slice(0, 7);
   try { let b; try { b = await shrink(f); } catch (er) { b = f; }
@@ -1825,11 +1843,205 @@ function gainReminderHTML(today, evening) {
   return '<div class="card stack"><p><b>Combien as-tu gagné aujourd’hui ?</b></p><button class="btn primary block" data-act="gainEdit" data-d="' + today + '">Entrer mes gains</button></div>';
 }
 
+/* ---------- Sommeil : boutons, journal de rêves, 3 bonnes choses ---------- */
+const hhmm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const sleepingSince = () => state.settings.sleepStart ? new Date(state.settings.sleepStart) : null;
+const goodDayOf = t => t.getHours() < 5 ? addDays(ymd(t), -1) : ymd(t);
+function formeSubtabs(sub) {
+  return '<div class="subtabs">' + [['sommeil', '😴 Sommeil'], ['reves', '🌙 Rêves'], ['bonnes', '✨ 3 bonnes choses'], ['sport', '💪 Sport']]
+    .map(([k, l]) => '<button data-act="fTab" data-v="' + k + '" aria-pressed="' + (k === sub) + '">' + l + '</button>').join('') + '</div>';
+}
+function sleepButtonsHTML(today) {
+  const st = sleepingSince();
+  if (st) return '<div class="card stack"><p class="muted small">Couché à ' + hm(st) + '</p><p><b>😴 Bonne nuit…</b></p>' +
+    '<button class="btn primary block bigbtn" data-act="sleepWake">☀️ Je me réveille</button>' +
+    '<p class="small muted">En appuyant, l’heure de réveil est notée et ton journal de rêves s’ouvre.</p>' +
+    '<button class="linkbtn" data-act="sleepCancel">J’ai appuyé par erreur</button></div>';
+  return '<div class="card stack"><button class="btn primary block bigbtn" data-act="sleepBed">🌙 Je vais dormir</button>' +
+    '<p class="small muted">Appuie au moment de te coucher : l’heure est notée, puis tu écris 3 bonnes choses de ta journée. Le matin, appuie sur « Je me réveille ».</p></div>';
+}
+function sleepHTML(today) {
+  const m = sleepMins(today), s = state.sleep[today] || {}, y = addDays(today, -1);
+  let h = '<section id="sommeil"><div class="stack">' + sleepButtonsHTML(today) + '<h2>🛏️ Cette nuit</h2><div class="card stack">' +
+    '<p class="small muted">Nuit de ' + dayName(y).toLowerCase() + ' à ' + dayName(today).toLowerCase() + '</p>';
+  h += m ? '<div><p class="bignum ' + slCls(m) + '-t">' + dur(m) + '</p><p class="small muted">' + esc(s.c) + ' → ' + esc(s.l) + ' · ' + (m >= 420 ? 'Bien dormi.' : m >= 360 ? 'Un peu court : vise au moins 7 h.' : 'Nuit courte. Ce soir, essaie de te coucher plus tôt.') + '</p></div>'
+    : '<p class="small muted">Pas encore de nuit notée.</p>';
+  h += '<button class="linkbtn" data-act="sleepEdit" data-d="' + today + '">' + (m ? 'Corriger les heures' : 'J’ai oublié d’appuyer : noter mes heures') + '</button>';
+  const days = [6, 5, 4, 3, 2, 1, 0].map(i => addDays(today, -i)), vals = days.map(sleepMins);
+  h += '<div class="sbars" aria-hidden="true">' + days.map((d, i) => { const v = vals[i];
+    return '<div><b>' + (v ? (v / 60).toFixed(1).replace('.', ',') : '') + '</b><i class="' + (v ? (slCls(v) === 'ok' ? '' : slCls(v)) : 'none') + '" style="height:' + (v ? Math.round(Math.min(v, 600) / 600 * 90) : 3) + 'px"></i><span>' + dayName(d).slice(0, 3) + '</span></div>'; }).join('') + '</div>';
+  const ok = vals.filter(v => v);
+  h += '<p class="small muted">' + (ok.length ? 'Moyenne sur 7 jours : ' + dur(Math.round(ok.reduce((a, b) => a + b, 0) / ok.length)) + ' · objectif 7 à 8 h' : 'Objectif : 7 à 8 h par nuit.') + '</p>';
+  return h + '</div></div></section>';
+}
+function dreamsHTML(today) {
+  const ed = ui.dreamEdit ? state.dreams.find(x => x.id === ui.dreamEdit) : null;
+  let h = '<section id="reves"><div class="stack"><div class="card stack"><h3>🌙 ' + (ed ? 'Modifier le rêve du ' + longDate(ed.d).toLowerCase() : 'Mon rêve de cette nuit') + '</h3>' +
+    '<p class="small muted">Écris tout de suite, avant que le rêve s’efface : un lieu, une personne, une couleur, une émotion… même un détail suffit.</p>' +
+    '<textarea id="dreamText" placeholder="Cette nuit, j’ai rêvé que…">' + (ed ? esc(ed.t) : '') + '</textarea>' +
+    '<button class="btn primary block" data-act="dreamSave">' + (ed ? 'Enregistrer les changements' : 'Enregistrer mon rêve') + '</button>' +
+    (ed ? '<button class="btn ghost block" data-act="dreamCancel">Annuler</button>' : '') + '</div>';
+  const l = state.dreams.slice().sort((a, b) => (b.d + b.h) < (a.d + a.h) ? -1 : 1);
+  h += '<div><h3 style="margin-bottom:8px">📓 Mon journal de rêves' + (l.length ? ' (' + l.length + ')' : '') + '</h3>';
+  h += l.length ? l.map(x => '<div class="card stack" style="margin-bottom:8px"><p class="small muted">' + longDate(x.d) + (x.h ? ' · ' + esc(x.h) : '') + '</p><p style="white-space:pre-wrap">' + esc(x.t) + '</p>' +
+    '<div class="addrow"><button class="btn ghost" data-act="dreamEdit" data-id="' + x.id + '">Modifier</button><button class="btn danger" data-act="dreamDel" data-id="' + x.id + '">Supprimer</button></div></div>').join('')
+    : '<p class="small muted">Aucun rêve noté pour l’instant. Demain matin, appuie sur « Je me réveille » : tu arriveras directement ici.</p>';
+  return h + '</div></div></section>';
+}
+function goodHTML(today) {
+  const d = goodDayOf(now()), g = state.good[d] || ['', '', ''];
+  let h = '<section id="bonnes"><div class="stack"><div class="card stack"><h3>✨ 3 bonnes choses de ma journée</h3><p class="small muted">' + longDate(d) + ' · petites ou grandes : un client sympa, un rire des enfants, un bon repas…</p>';
+  for (let i = 0; i < 3; i++) h += '<p class="fieldlabel">' + (i + 1) + '.</p><input type="text" id="good' + i + '" data-good="' + i + '" data-gd="' + d + '" value="' + esc(g[i] || '') + '" placeholder="' + ['Aujourd’hui, j’ai aimé…', 'J’ai réussi à…', 'Je suis reconnaissant pour…'][i] + '" enterkeyhint="next">';
+  h += '<button class="btn primary block" data-act="goodSave">' + (sleepingSince() ? 'Enregistrer · bonne nuit 🌙' : 'Enregistrer') + '</button></div>';
+  const past = Object.keys(state.good).filter(k => k !== d && (state.good[k] || []).some(x => x && x.trim())).sort().reverse().slice(0, 30);
+  if (past.length) h += '<div><h3 style="margin-bottom:8px">📖 Mes jours précédents</h3>' + past.map(k => '<div class="card stack" style="margin-bottom:8px"><p class="small muted">' + longDate(k) + '</p>' +
+    state.good[k].filter(x => x && x.trim()).map(x => '<p>✨ ' + esc(x) + '</p>').join('') + '</div>').join('') + '</div>';
+  return h + '</div></section>';
+}
+function formeHTML(today) {
+  const sub = ui.fTab || 'sommeil';
+  return formeSubtabs(sub) + (sub === 'sport' ? sportHTML(today) : sub === 'reves' ? dreamsHTML(today) : sub === 'bonnes' ? goodHTML(today) : sleepHTML(today));
+}
+
+/* ---------- Budget (repris de « Mon compteur budget ») ---------- */
+const B = () => state.budget;
+const bsum = a => a.reduce((t, x) => t + (+x.a || 0), 0);
+const mr = n => Math.round(n).toLocaleString('fr-FR') + ' ₪';
+const sgn = n => (n >= 0 ? '+' : '−') + mr(Math.abs(n));
+const curMonth = () => todayStr().slice(0, 7);
+const BDN = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+// Gains du mois : ceux de l'onglet Gains, plus les anciens gains du compteur pour les jours absents de l'onglet Gains
+function bEarn(k) {
+  const days = {};
+  for (const d in state.earnings) if (d.startsWith(k)) { const e = state.earnings[d], v = dayTotal(e); if (v > 0) days[d] = { d, a: v, src: 't', n: Object.keys(e.apps).map(pName).join(', ') }; }
+  for (const e of B().entries) {
+    if (!e.d.startsWith(k) || (days[e.d] && days[e.d].src === 't')) continue;
+    const x = days[e.d] = days[e.d] || { d: e.d, a: 0, src: 'b', n: e.app, ids: [] };
+    x.a += +e.a || 0; x.ids.push(e.id);
+  }
+  const list = Object.values(days);
+  return { list, earned: list.reduce((t, x) => t + x.a, 0), done: list.length };
+}
+function bPlanned(k) { const [y, m] = k.split('-').map(Number), n = new Date(y, m, 0).getDate(); let c = 0; for (let d = 1; d <= n; d++) if (B().days.includes(new Date(y, m - 1, d).getDay())) c++; return c; }
+function bLeft(k, worked) { const [y, m] = k.split('-').map(Number), n = new Date(y, m, 0).getDate(), t = todayStr(); let c = 0; for (let d = 1; d <= n; d++) { const ds = k + '-' + pad(d); if (ds >= t && B().days.includes(new Date(y, m - 1, d).getDay()) && !worked[ds]) c++; } return c; }
+const bSpent = (k, n) => B().spend.filter(x => x.d.startsWith(k) && x.c === n).reduce((t, x) => t + (+x.a || 0), 0);
+const bVar = (c, k) => { const sp = bSpent(k, c.n); const past = k < curMonth() && B().spend.some(x => x.d.startsWith(k)); return past ? sp : Math.max(sp, +c.a || 0); };
+function bMonth(k) {
+  const g = bEarn(k), pl = bPlanned(k), b = B();
+  const out = bsum(b.fixed) + b.variable.reduce((t, c) => t + bVar(c, k), 0) + b.fuel * Math.max(0, g.done - pl), inc = bsum(b.incomes);
+  return Object.assign(g, { out, inc, pl, res: g.earned + inc - out });
+}
+function bMonthsWithData() { const s = new Set(); for (const d in state.earnings) s.add(d.slice(0, 7)); for (const e of B().entries) s.add(e.d.slice(0, 7)); return [...s]; }
+const bGoalSaved = () => B().goal.have + bMonthsWithData().reduce((t, k) => t + Math.max(0, bMonth(k).res), 0);
+function bAvgShift() { let n = 0, t = 0; for (const k of bMonthsWithData()) { const g = bEarn(k); n += g.done; t += g.earned; } return n ? t / n : 900; }
+function bHint(k, M) {
+  const cur = curMonth(), left = k < cur ? 0 : k === cur ? bLeft(k, Object.fromEntries(M.list.map(x => [x.d, 1]))) : M.pl;
+  const cov = Math.min(1, (M.earned + M.inc) / Math.max(M.out, 1));
+  return M.res >= 0 ? 'Mois payé. Le reste part vers <b>' + esc(B().goal.n) + '</b>.'
+    : left ? 'Encore <b>' + left + ' mishmarot</b> prévues (' + M.done + '/' + M.pl + ' faites) : il faut <b>' + mr(-M.res / left) + '</b> par mishmeret pour finir à zéro.'
+    : 'Mois payé à <b>' + Math.round(cov * 100) + ' %</b>. Une journée en plus aiderait.';
+}
+function heroBudget() {
+  const k = ui.bMonth || curMonth(), M = bMonth(k), cov = Math.min(1, (M.earned + M.inc) / Math.max(M.out, 1));
+  return hero({ cls: 'budget', title: '💳 Mon budget', badge: '<br><span class="badge">' + monthLabel(k) + '</span>', p: cov, ptxt: Math.round(cov * 100) + '%',
+    big: sgn(M.res), line: M.res >= 0 ? 'Mis de côté ce mois' : 'Il te manque ce mois', msg: bHint(k, M) });
+}
+function bLine(label, sub, val, cls) { return '<div class="goalhead" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + label + (sub ? '<br><small class="muted">' + sub + '</small>' : '') + '</span><b class="' + (cls || '') + '" style="font-size:22px;white-space:nowrap">' + val + '</b></div>'; }
+function budgetHTML(today) {
+  const sub = ui.bTab || 'mois', k = ui.bMonth || curMonth(), b = B();
+  let h = '<section id="budget"><div class="subtabs">' + [['mois', '📅 Mon mois'], ['historique', '🧾 Historique'], ['objectif', '🎯 Objectif'], ['budget', '📋 Mes budgets']]
+    .map(([x, l]) => '<button data-act="bTab" data-v="' + x + '" aria-pressed="' + (x === sub) + '">' + l + '</button>').join('') + '</div><div class="stack">';
+  const nav = '<div class="card"><div class="monthnav"><button class="icon" data-act="bMonth" data-n="-1" aria-label="Mois précédent">‹</button><h3>' + monthLabel(k) + '</h3><button class="icon" data-act="bMonth" data-n="1" aria-label="Mois suivant">›</button></div></div>';
+  if (sub === 'mois') {
+    const M = bMonth(k);
+    if (!b.fixed.length && !b.variable.length) h += bImportCard();
+    h += nav + '<div class="addrow"><button class="btn primary bigbtn" data-act="gainEdit" data-d="' + today + '">+ J’ai gagné</button><button class="btn danger bigbtn" data-act="bSpend">− J’ai dépensé</button></div>';
+    h += '<div class="card">' + bLine('Rentré ce mois', 'toi ' + mr(M.earned) + ' · rentrées fixes ' + mr(M.inc), mr(M.earned + M.inc), 'ok-t') +
+      bLine('Sorti ce mois', 'fixes + variables', mr(M.out), 'bad-t') + bLine('<b>Résultat</b>', '', sgn(M.res), M.res >= 0 ? 'ok-t' : 'bad-t') + '</div>';
+    h += '<div class="card stack"><h3>🛒 Dépenses variables ce mois</h3>' + b.variable.map(c => { const sp = bSpent(k, c.n), bb = +c.a || 0, p = bb ? Math.min(1, sp / bb) : (sp ? 1 : 0), over = sp - bb >= 1;
+      return '<div class="mrow"><div class="top"><span>' + esc(c.n) + '</span><span><b class="' + (over ? 'bad-t' : '') + '">' + mr(sp) + '</b> <span class="muted">/ ' + mr(bb) + '</span></span></div><div class="bar"><i style="width:' + (p * 100).toFixed(1) + '%' + (over ? ';background:var(--danger)' : '') + '"></i></div>' + (over ? '<p class="small bad-t">Dépassé de ' + mr(sp - bb) + '</p>' : '') + '</div>'; }).join('') + '</div>';
+    h += '<p class="small muted">Les gains viennent de l’onglet 💰 Gains : pas besoin de les noter deux fois.</p>';
+  } else if (sub === 'historique') {
+    const f = ui.bFilt || 'all';
+    h += nav + '<div class="seg">' + [['all', 'Tout'], ['in', 'Gains'], ['out', 'Dépenses']].map(([v, l]) => '<button data-act="bFilt" data-v="' + v + '" aria-pressed="' + (f === v) + '">' + l + '</button>').join('') + '</div>';
+    const items = [...(f !== 'out' ? bEarn(k).list.map(x => ({ d: x.d, t: 'in', a: x.a, n: x.n, x })) : []),
+      ...(f !== 'in' ? b.spend.filter(x => x.d.startsWith(k)).map(x => ({ d: x.d, t: 'out', a: x.a, n: x.c, s: x.note, id: x.id })) : [])].sort((p, q) => q.d.localeCompare(p.d) || p.t.localeCompare(q.t));
+    if (!items.length) h += '<p class="small muted">Rien pour ce mois.</p>';
+    let last = '', list = '';
+    for (const i of items) {
+      if (i.d !== last) { if (last) list += '</ul>'; last = i.d; list += '<p class="small muted" style="margin:10px 0 6px">' + longDate(i.d) + '</p><ul class="list">'; }
+      const act = i.t === 'out' ? 'data-act="bSpendEdit" data-id="' + esc(i.id) + '"' : i.x.src === 't' ? 'data-act="gainEdit" data-d="' + i.d + '"' : 'data-act="bEntryDel" data-ids="' + esc(i.x.ids.join(',')) + '"';
+      list += '<li class="item"><button class="ttext" style="padding-left:12px" ' + act + '><span>' + esc(i.n) + '</span><small class="tag">' + (i.t === 'out' ? esc(i.s || '') + ' · toucher pour modifier' : i.x.src === 't' ? 'Mishmeret · toucher pour modifier' : 'Ancien compteur · toucher pour supprimer') + '</small></button><b class="' + (i.t === 'in' ? 'ok-t' : 'bad-t') + '" style="padding-right:14px;white-space:nowrap">' + (i.t === 'in' ? '+' : '−') + mr(i.a) + '</b></li>';
+    }
+    h += list + (last ? '</ul>' : '');
+  } else if (sub === 'objectif') {
+    const g = b.goal, saved = bGoalSaved(), p = Math.min(1, saved / Math.max(g.total, 1)), ph = Math.min(1, g.have / Math.max(g.total, 1)), rest = Math.max(0, g.total - saved);
+    h += '<div class="card stack"><h3>🎯 ' + esc(g.n) + '</h3><p class="bignum ok-t">' + Math.round(p * 100) + ' %</p>' +
+      '<div class="bar" style="display:flex;height:14px"><i style="width:' + (ph * 100).toFixed(1) + '%;background:var(--accent2);border-radius:0"></i><i style="width:' + ((p - ph) * 100).toFixed(1) + '%;border-radius:0"></i></div>' +
+      '<p><b>' + mr(saved) + '</b> sur ' + mr(g.total) + ' · il reste <b>' + mr(rest) + '</b></p><p class="small muted">Bleu : ' + esc(g.haveN) + ' · vert : ce que tu as mis de côté</p>' +
+      '<button class="btn ghost block" data-act="bGoalEdit">Modifier l’objectif</button></div>';
+    const avg = bAvgShift(), x = ui.bx == null ? 4 : ui.bx, per = b.days.length * 52 / 12 * avg - (bsum(b.fixed) + bsum(b.variable) - bsum(b.incomes)) + x * (avg - b.fuel);
+    let when = 'pas encore';
+    if (rest <= 0) when = 'Déjà atteint !';
+    else if (per > 0) { const n = Math.ceil(rest / per), d = new Date(); d.setMonth(d.getMonth() + n); when = 'en ' + n + ' mois · ' + d.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }); }
+    h += '<div class="card stack"><h3>Et si je fais des journées en plus ?</h3><p class="fieldlabel">Journées en plus par mois</p><div class="seg">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => '<button data-act="bX" data-v="' + n + '" aria-pressed="' + (n === x) + '">' + n + '</button>').join('') + '</div>' +
+      bLine('Mis de côté par mois', '', sgn(per), per >= 0 ? 'ok-t' : 'bad-t') + bLine('Objectif atteint', '', when, '') +
+      '<p class="small muted">Calculé sur un mois moyen : ' + (b.days.length * 52 / 12).toFixed(1).replace('.', ',') + ' mishmarot (' + b.days.map(d => BDN[d]).join(', ') + ') à ' + mr(avg) + ' (ta moyenne), tes budgets et les rentrées fixes.</p></div>';
+  } else {
+    const lst = (key, title, add) => '<div class="card stack"><div class="goalhead"><h3>' + title + '</h3><b>' + mr(bsum(b[key])) + '</b></div><ul class="list">' +
+      b[key].map((x, i) => '<li class="item" style="background:var(--card2)"><button class="ttext" style="padding-left:12px" data-act="bItemEdit" data-k="' + key + '" data-i="' + i + '"><span>' + esc(x.n) + '</span><small class="tag">Toucher pour modifier</small></button><b style="padding-right:14px;white-space:nowrap">' + mr(+x.a || 0) + '</b></li>').join('') +
+      '</ul><button class="btn ghost block" data-act="bItemAdd" data-k="' + key + '">' + add + '</button></div>';
+    h += lst('fixed', '🏠 Dépenses fixes', '+ Ajouter une dépense fixe') + lst('variable', '🛒 Budgets variables', '+ Ajouter une catégorie') + lst('incomes', '💶 Rentrées fixes', '+ Ajouter une rentrée');
+    h += '<div class="card stack"><h3>⚙️ Réglages du budget</h3><p class="fieldlabel">Mes jours de travail</p><div class="seg">' + [0, 1, 2, 3, 4, 5, 6].map(d => '<button data-act="bDay" data-v="' + d + '" aria-pressed="' + b.days.includes(d) + '">' + BDN[d] + '</button>').join('') + '</div>' +
+      '<p class="small muted">Ce mois-ci : ' + bPlanned(k) + ' mishmarot prévues.</p>' + bLine('Essence par mishmeret en plus', '', mr(b.fuel), '') + '<button class="btn ghost block" data-act="bFuel">Modifier</button></div>';
+    h += bImportCard();
+  }
+  return h + '</div></section>';
+}
+function bImportCard() {
+  return '<div class="card stack"><h3>📥 Importer mon budget</h3><p class="small muted">Choisis le fichier « mon-budget.json » : tes dépenses, budgets, rentrées fixes et ton objectif arrivent ici. Ils restent seulement sur ce téléphone.</p>' +
+    '<label class="btn primary block" for="budgetFile">Choisir le fichier</label><input type="file" id="budgetFile" accept=".json,application/json" hidden></div>';
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'budgetFile') return;
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result);
+      if (!o || !Array.isArray(o.fixed) || !Array.isArray(o.variable) || !Array.isArray(o.spend)) throw new Error('format');
+      if ((B().fixed.length || B().spend.length) && !confirm('Remplacer le budget actuel par celui du fichier ?')) return;
+      state.budget = normalize(Object.assign({}, state, { budget: o })).budget; save(); render(); toast('Budget importé');
+    } catch (err) { alert('Ce fichier n’est pas un budget valide.'); }
+  };
+  r.readAsText(f);
+});
+function bSpendSheet(x) {
+  const b = B(), cats = b.variable.map(c => [c.n, c.n]);
+  sheet({ title: x ? 'Modifier la dépense' : 'J’ai dépensé',
+    fields: [{ type: 'number', label: 'Montant (₪)', value: x ? x.a : '', placeholder: '0', required: true },
+      { type: 'seg', label: 'Catégorie', value: x ? x.c : (cats[0] || [''])[0], options: cats },
+      { type: 'date', label: 'Date', value: x ? x.d : todayStr(), required: true },
+      { type: 'text', label: 'Note (facultatif)', value: x ? x.note || '' : '', placeholder: 'Ex. Shufersal' }],
+    onSave: ([a, c, d, note]) => { const v = num(a); if (!(v > 0) || !d) return;
+      if (x) Object.assign(x, { a: v, c, d, note }); else b.spend.push({ id: 'x' + Date.now(), d, c, a: v, note });
+      ui.bMonth = d.slice(0, 7); toast(x ? 'Dépense modifiée' : '−' + mr(v) + ' ajouté'); },
+    extra: x ? [{ label: 'Supprimer cette dépense', cls: 'danger', fn: () => { const i = b.spend.indexOf(x); if (i >= 0) b.spend.splice(i, 1); toast('Dépense supprimée', () => b.spend.push(x)); } }] : [] });
+}
+function bItemSheet(key, i) {
+  const b = B(), it = i == null ? null : b[key][i];
+  sheet({ title: it ? 'Modifier' : 'Ajouter',
+    fields: [{ type: 'text', label: 'Nom', value: it ? it.n : '', placeholder: key === 'incomes' ? 'Ex. Salaire' : 'Ex. Assurance voiture' }, { type: 'number', label: 'Montant par mois (₪)', value: it ? it.a : '', placeholder: '0' }],
+    onSave: ([n, a]) => { const v = num(a) || 0;
+      if (it) { if (key === 'variable' && n !== it.n) for (const x of b.spend) if (x.c === it.n) x.c = n; it.n = n; it.a = v; }
+      else b[key].push({ n, a: v }); },
+    extra: it ? [{ label: 'Supprimer', cls: 'danger', fn: () => { b[key].splice(i, 1); toast('« ' + it.n + ' » supprimé', () => b[key].splice(i, 0, it)); } }] : [] });
+}
+
 /* ---------- Onglets ---------- */
 const GEAR_SVG = '<svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
 const TABS = [
-  ['jour', 'Jour', '☀️'], ['pesee', 'Pesée', '⚖️'], ['poids', 'Progrès', '📈'], ['sommeil', 'Sommeil', '😴'], ['sport', 'Sport', '💪'],
-  ['enfants', 'Famille', '👨‍👦‍👦'], ['gains', 'Gains', '💰'], ['objectifs', 'Projets', '🎯']
+  ['poids', 'Poids', '⚖️'], ['forme', 'Sommeil & sport', '😴'], ['gains', 'Gains', '💰'], ['budget', 'Budget', '💳']
 ];
 function tabsHTML(cur) {
   return '<div>' + TABS.map(([k, l, ic]) => '<button data-act="goTab" data-tab="' + k + '"' + (k === cur ? ' aria-current="page"' : '') + '><span class="i" aria-hidden="true">' + ic + '</span><span>' + l + '</span></button>').join('') + '</div>';
@@ -1981,7 +2193,7 @@ function settingsHTML() {
   const n = state.settings.night;
   let h = '<section id="reglages"><h2>⚙️ Réglages</h2>';
   const th = state.settings.theme || 'auto';
-  h += det('night', '🎨 Thème (clair, sombre, nuit)', '<p class="small muted">Automatique : clair dans la journée, sombre à partir de 19h, et très sombre aux couleurs chaudes de 21h à 6h, pour ne pas éclairer la chambre. Tu peux aussi changer vite avec le bouton ☀️ / 🌙 en haut de l’onglet Jour.</p><div class="seg">' +
+  h += det('night', '🎨 Thème (clair, sombre, nuit)', '<p class="small muted">Automatique : clair dans la journée, sombre à partir de 19h, et très sombre aux couleurs chaudes de 21h à 6h, pour ne pas éclairer la chambre. Tu peux aussi changer vite avec le bouton ☀️ / 🌙 en haut de chaque onglet.</p><div class="seg">' +
     [['auto', 'Automatique'], ['light', '☀️ Clair'], ['dark', '🌙 Sombre'], ['night', '🌒 Nuit']].map(([v, l]) => '<button data-act="setTheme" data-v="' + v + '" aria-pressed="' + (th === v) + '">' + l + '</button>').join('') + '</div>');
   h += det('week', 'Ma semaine (jours de travail)', '<p class="small muted">Par défaut : travail dimanche, mardi, jeudi ; congé lundi et mercredi. Tu peux changer un jour précis, par exemple s’il pleut.</p><button class="btn block" data-act="openWeek">Changer les 7 prochains jours</button>');
   // Banque de tâches
@@ -2037,28 +2249,24 @@ function render() {
   // garder ce qui est en train d'être tapé
   const typed = {}; document.querySelectorAll('#app input[type=text], #app textarea').forEach(i => { if (i.value) typed[i.id] = i.value; });
   const focused = document.activeElement && document.activeElement.id;
-  const tab = TABS.some(x => x[0] === state.settings.tab) || state.settings.tab === 'reglages' ? state.settings.tab : 'jour';
+  const tab = TABS.some(x => x[0] === state.settings.tab) || state.settings.tab === 'reglages' ? state.settings.tab : 'poids';
   const blocked = sh.active && !ui.showShabbat;
   let h = '';
   if (blocked) h = headerHTML(t, today, sh) + shabbatHTML(sh);
-  else if (tab === 'jour') h = headerHTML(t, today, sh) + (evening ? demainHTML(tom) : '') + gainReminderHTML(today, evening) + peseeReminderHTML(today) +
-    tasksHTML(today, tom, evening) + habitsHTML(today) + skillLineHTML(today) + ideasHTML(today);
-  else if (tab === 'objectifs') h = heroFor(tab, today) + goalsHTML(today) + skillHTML(today);
-  else if (tab === 'sommeil') h = heroFor(tab, today) + sleepTabHTML(today);
-  else if (tab === 'sport') h = heroFor(tab, today) + sportHTML(today);
-  else if (tab === 'poids') h = ((ui.wTab || 'progres') === 'progres' ? '' : heroFor(tab, today)) + poidsHTML(today);
-  else if (tab === 'pesee') h = heroFor(tab, today) + peseeHTML(today);
-  else if (tab === 'enfants') h = heroFor(tab, today) + ((state.ideas[today] || {}).enfants ? '<section>' + ideaCard('enfants', state.ideas[today].enfants) + '</section>' : '') + famHTML(today);
+  else if (tab === 'poids') { const ws = ui.wTab || 'pesee'; h = (ws === 'progres' ? '' : heroFor(ws === 'pesee' ? 'pesee' : 'poids', today)) + poidsHTML(today); }
+  else if (tab === 'forme') h = heroFor((ui.fTab || 'sommeil') === 'sport' ? 'sport' : 'sommeil', today) + formeHTML(today);
   else if (tab === 'gains') h = heroFor(tab, today) + gainsHTML(today);
-  else h = '<button class="linkbtn" data-act="goTab" data-tab="jour" style="align-self:flex-start;margin-bottom:-16px">‹ Retour</button>' + settingsHTML();
+  else if (tab === 'budget') h = heroBudget() + budgetHTML(today);
+  else h = '<button class="linkbtn" data-act="goTab" data-tab="poids" style="align-self:flex-start;margin-bottom:-16px">‹ Retour</button>' + settingsHTML();
   $('#app').innerHTML = h;
   if (document.getElementById('wgal')) renderPhotos();
   $('#tabs').innerHTML = tabsHTML(tab);
   $('#tabs').hidden = blocked;
   for (const id in typed) { const i = document.getElementById(id); if (i) i.value = typed[id]; }
   if (focused && typed[focused] !== undefined) { const i = document.getElementById(focused); if (i) i.focus(); }
-  $('#fab').hidden = blocked || tab === 'reglages' || tab === 'pesee' || tab === 'poids';
-  $('#fab').setAttribute('aria-label', tab === 'gains' ? 'Ajouter des gains' : 'Ajouter une tâche');
+  $('#fab').hidden = blocked || !(tab === 'gains' || (tab === 'forme' && ui.fTab === 'sport'));
+  $('#fab').setAttribute('aria-label', tab === 'gains' ? 'Ajouter des gains' : 'Ajouter une activité');
+  if (ui.focus) { const f = document.getElementById(ui.focus); ui.focus = null; if (f) setTimeout(() => { f.focus(); f.scrollIntoView({ block: 'center' }); }, 80); }
   lastKey = today + '|' + t.getHours() + '|' + sh.active;
   save();
 }
@@ -2218,7 +2426,7 @@ $('#importFile').addEventListener('change', e => {
 const ACTS = {
   addTask: () => { const tab = state.settings.tab, t = todayStr();
     if (tab === 'gains') return ACTS.gainEdit({ dataset: { d: t } });
-    if (tab === 'sport') return sportSheet(t);
+    if (tab === 'sport' || tab === 'forme') return sportSheet(t);
     if (tab === 'sommeil') return ACTS.sleepEdit({ dataset: { d: t } });
     taskSheet(null); },
   editTask: el => { const t = findTask(el.dataset.id); if (t) taskSheet(t); },
@@ -2298,7 +2506,46 @@ const ACTS = {
     famSet(el.dataset.scope, d, el.dataset.id, on);
     if (on) { if (el.dataset.scope === 'd' && famPct(d).p === 1) toast('✓ Journée parfaite en famille'); else bravo(); }
   },
-  goTab: el => { state.settings.tab = el.dataset.tab; window.scrollTo(0, 0); },
+  goTab: el => { let t = el.dataset.tab; if (t === 'pesee') { t = 'poids'; ui.wTab = 'pesee'; } if (t === 'sommeil' || t === 'sport') { ui.fTab = t; t = 'forme'; } state.settings.tab = t; window.scrollTo(0, 0); },
+  fTab: el => { ui.fTab = el.dataset.v; ui.dreamEdit = null; },
+  sleepBed: () => { state.settings.sleepStart = now().toISOString(); ui.fTab = 'bonnes'; ui.focus = 'good0'; window.scrollTo(0, 0); toast('🌙 Coucher noté à ' + hm(now())); },
+  sleepCancel: () => { const old = state.settings.sleepStart; delete state.settings.sleepStart; toast('Coucher annulé', () => { state.settings.sleepStart = old; }); },
+  sleepWake: () => {
+    const st = sleepingSince(), t = now(); delete state.settings.sleepStart;
+    ui.fTab = 'reves'; ui.dreamEdit = null; ui.focus = 'dreamText'; window.scrollTo(0, 0);
+    if (!st) return;
+    const mins = Math.round((t - st) / 60000);
+    if (mins < 1 || mins > 20 * 60) { toast('Heures non notées : corrige-les dans Sommeil'); return; }
+    const d = ymd(t), old = state.sleep[d];
+    state.sleep[d] = { c: hhmm(st), l: hhmm(t) };
+    toast('☀️ Bonjour ! Nuit de ' + dur(mins), () => { if (old) state.sleep[d] = old; else delete state.sleep[d]; state.settings.sleepStart = st.toISOString(); });
+  },
+  dreamSave: () => { const el = $('#dreamText'), v = el ? el.value.trim() : ''; if (!v) { if (el) el.focus(); return; }
+    const x = ui.dreamEdit && state.dreams.find(y => y.id === ui.dreamEdit);
+    if (x) x.t = v; else { const t = now(); state.dreams.push({ id: uid(), d: ymd(t), h: hm(t), t: v }); }
+    el.value = ''; ui.dreamEdit = null; toast('🌙 Rêve enregistré'); },
+  dreamEdit: el => { ui.dreamEdit = el.dataset.id; ui.focus = 'dreamText'; const t = $('#dreamText'); if (t) t.value = ''; window.scrollTo(0, 0); },
+  dreamCancel: () => { ui.dreamEdit = null; const t = $('#dreamText'); if (t) t.value = ''; },
+  dreamDel: el => { const i = state.dreams.findIndex(x => x.id === el.dataset.id); if (i < 0) return; const old = state.dreams.splice(i, 1)[0]; toast('Rêve supprimé', () => state.dreams.splice(i, 0, old)); },
+  goodSave: () => { const d = goodDayOf(now()), g = state.good[d] = state.good[d] || ['', '', ''];
+    for (let i = 0; i < 3; i++) { const el = $('#good' + i); if (el) g[i] = el.value.trim(); }
+    toast(sleepingSince() ? '✨ Enregistré · bonne nuit 🌙' : '✨ Enregistré'); },
+  bTab: el => { ui.bTab = el.dataset.v; },
+  bMonth: el => { ui.bMonth = addMonths(ui.bMonth || curMonth(), +el.dataset.n); },
+  bFilt: el => { ui.bFilt = el.dataset.v; },
+  bX: el => { ui.bx = +el.dataset.v; },
+  bSpend: () => bSpendSheet(null),
+  bSpendEdit: el => { const x = B().spend.find(y => y.id === el.dataset.id); if (x) bSpendSheet(x); },
+  bEntryDel: el => { const ids = el.dataset.ids.split(','), b = B(), old = b.entries.filter(e => ids.includes(e.id));
+    if (!confirm('Supprimer ce gain de l’ancien compteur ?')) return;
+    b.entries = b.entries.filter(e => !ids.includes(e.id)); toast('Gain supprimé', () => { b.entries.push(...old); }); },
+  bItemEdit: el => bItemSheet(el.dataset.k, +el.dataset.i),
+  bItemAdd: el => bItemSheet(el.dataset.k, null),
+  bDay: el => { const d = +el.dataset.v, b = B(); b.days = b.days.includes(d) ? b.days.filter(x => x !== d) : [...b.days, d].sort(); },
+  bFuel: () => sheet({ title: 'Essence par mishmeret en plus', fields: [{ type: 'number', label: 'Montant (₪)', value: B().fuel, placeholder: '0' }], onSave: ([v]) => { B().fuel = num(v) || 0; } }),
+  bGoalEdit: () => { const g = B().goal; sheet({ title: 'Mon objectif', fields: [{ type: 'text', label: 'Nom de l’objectif', value: g.n }, { type: 'number', label: 'Montant total (₪)', value: g.total },
+    { type: 'text', label: 'Argent déjà là (d’où il vient)', value: g.haveN }, { type: 'number', label: 'Montant déjà là (₪)', value: g.have }],
+    onSave: ([n, t, hn, hv]) => { g.n = n; g.total = num(t) || 0; g.haveN = hn || 'Déjà là'; g.have = num(hv) || 0; } }); },
   gainEdit: el => {
     const pid = platforms(true).some(x => x.id === ui.gTab) ? ui.gTab : '', fresh = !!el.dataset.other, d = fresh ? addDays(todayStr(), -1) : el.dataset.d;
     return pid ? appGainSheet(pid, d, fresh) : dayGainSheet(d, fresh);
@@ -2306,7 +2553,7 @@ const ACTS = {
   gTab: el => { ui.gTab = el.dataset.v; },
   sportAdd: () => sportSheet(todayStr()),
   wTab: el => { ui.wTab = el.dataset.v; },
-  goPesee: () => { state.settings.tab = 'pesee'; window.scrollTo(0, 0); },
+  goPesee: () => { state.settings.tab = 'poids'; ui.wTab = 'pesee'; window.scrollTo(0, 0); },
   menuDay: el => { ui.menuDay = +el.dataset.v; },
   wObj: el => {
     const d = todayStr(), id = el.dataset.id;
@@ -2443,10 +2690,13 @@ document.addEventListener('keydown', e => {
   if (id === 'addhabit') { ACTS.addHabit(); render(); }
   else if (id === 'addbank') { ACTS.addBank({ dataset: { len: 'court' } }); render(); }
   else if (id === 'jText') { ACTS.jAdd(); render(); }
+  else if (/^good[01]$/.test(id)) { const n = document.getElementById('good' + (+id.slice(4) + 1)); if (n) n.focus(); }
+  else if (id === 'good2') { ACTS.goodSave(); render(); }
   else if (id.startsWith('addstep-')) { ACTS.addStep({ dataset: { goal: id.slice(8), len: 'long' } }); render(); }
 });
 document.addEventListener('input', e => {
   const t = e.target, d = todayStr();
+  if (t.dataset.good != null) { const g = state.good[t.dataset.gd] = state.good[t.dataset.gd] || ['', '', '']; g[+t.dataset.good] = t.value; save(); return; }
   if (t.dataset.famnote) {
     const id = t.dataset.famnote, st = famStore('d', d);
     st[id + '_txt'] = t.value;
